@@ -52,11 +52,12 @@ export const breathingLife: Course = {
         trailerSoon: "הטריילר יעלה כאן בקרוב",
       },
       // The live mindfulness course (Hebrew only) includes this course as a gift.
-      gift: {
-        text: "מצטרפים לקורס המיינדפולנס? Breathing Life מגיע אליכם במתנה.",
-        link: "לקורס המיינדפולנס",
-        path: "/events/mindfulness",
-      },
+      // Hidden until the live course page is public: uncomment to bring it back.
+      // gift: {
+      //   text: "מצטרפים לקורס המיינדפולנס? Breathing Life מגיע אליכם במתנה.",
+      //   link: "לקורס המיינדפולנס",
+      //   path: "/events/mindfulness",
+      // },
       gains: {
         kicker: "מה הקורס נותן לכם",
         title: "כלים פרקטיים",
