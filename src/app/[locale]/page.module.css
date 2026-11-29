@@ -84,7 +84,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(1.75rem, 3.5vw, 2.5rem) clamp(2.5rem, 8vw, 7rem);
-  align-items: start; /* both columns start on the same line */
+  align-items: stretch; /* both columns start on the same line and end on the same line */
   padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 7vw, 5rem);
   text-wrap: pretty; /* no lonely word at the end of a paragraph */
 }
@@ -98,6 +98,9 @@
 .inviteLead {
   display: grid;
   gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  /* Its lines spread out to the body's height, so the last one ends where
+     the body ends (at least the gap apart; with one column, as written). */
+  align-content: space-between;
 }
 
 .inviteOpening {
@@ -124,6 +127,7 @@
 /* The other side: the story, smaller and quieter. */
 .inviteBody {
   display: grid;
+  align-content: start; /* keeps its own spacing if the other column is taller */
   gap: var(--space-6, 1.75rem);
   font-size: clamp(1.15rem, 1.6vw, 1.3rem);
   line-height: 1.9;

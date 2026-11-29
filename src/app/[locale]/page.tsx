@@ -52,7 +52,7 @@ export default async function Home() {
                 {line}
               </p>
             ))}
-            <p className={styles.inviteQuestion}>{sections.invite.question}</p>
+            {sections.invite.question && <p className={styles.inviteQuestion}>{sections.invite.question}</p>}
           </div>
           <div className={styles.inviteBody}>
             {sections.invite.body.map((paragraph) => (
