@@ -53,7 +53,7 @@ const he: HomeSections = {
     ],
     body: [
       "הרבה פעמים בחיים אנחנו מפספסים הזדמנויות בגלל הספק. \"אני לא אצליח\", \"אני לא מספיק טוב/ה\", \"פשוט אין לי מזל\"... נשמע לכם מוכר?",
-      "הספק יודע להישמע מאוד משכנע, בטח בהתחלה. אבל מה אם לא צריך לדעת מראש איך כל הדרך תיראה?",
+      "הספק יודע להישמע מאוד משכנע, בטח בהתחלה. אבל מי אמר שצריך לדעת מראש איך כל הדרך תיראה?",
       "כשנוסעים מרמת הגולן לאילת, לא צריך לראות מראש את כל הדרך. מספיק לראות את ה־200 מטר הבאים, ולסמוך על התמרורים שייקחו אותנו לאן שצריך.",
       "**וזה כל העניין: ללמוד להקשיב לתמרורים שהחיים מציבים לנו, ולסמוך על הדרך.** אני אשמח ללוות אתכם ולעזור לכם לזהות אותם.",
     ],
@@ -116,14 +116,17 @@ const he: HomeSections = {
 // (the challenge and the live course are Hebrew only for now).
 const en: HomeSections = {
   invite: {
-    opening: "Tell me something...",
+    opening: "What if it's possible...",
     imagine: [
-      "Do you know those moments when you let yourself imagine what your life could look like? If you listened more to your heart, made room for curiosity, dared to be a little more yourself?",
+      "Have you ever wondered what you'd really want your life to look like? In those little moments when our bodyguard, doubt, falls asleep, and you let yourself dream?",
+      "Maybe there's more joy there, more heart, more play. And definitely a lot more ease, and just being naturally you.",
+      "Maybe it's finally giving that dream, the one that's been waiting so patiently, a real chance? Or maybe it's this feeling you have that you came into this world for a different adventure?",
     ],
-    question: "And do you believe it's truly possible for you?",
     body: [
-      "Because sometimes it feels like we know exactly what we want, yet something holds us back. The fear of what others will think, habits that have become part of who we are, that voice in our head that always finds a reason why not now, why not us.",
-      "**I believe there is so much more in all of us than we're used to expressing.** And we don't need to know in advance where the path will lead. We can start small: listen a little more inward, feel the body, try new things, and discover what happens when we give ourselves a little more freedom.",
+      "So many times in life, we miss opportunities because of doubt. \"It will never happen for me.\" \"I'm not good enough.\" \"I'm just not that lucky.\" Sound familiar?",
+      "Doubt can sound very convincing, especially in the beginning. But who says you need to see the whole road ahead?",
+      "Driving from New York to LA, you don't need to know the entire route before you set off. You only need to see the next 200 meters, paying attention to the signs along the way and trusting they'll take you where you need to go.",
+      "**That's the whole art of it: learning to read the signs life puts in front of you, and trusting the road.** I'd love to walk next to you and help you notice them.",
     ],
   },
   hello: {
