@@ -224,10 +224,33 @@
 .wayMedia {
   position: relative;
   aspect-ratio: 4 / 3;
+  overflow: hidden; /* keeps the photo's hover zoom inside its frame */
 }
 
 .wayImage {
   object-fit: cover;
+}
+
+/* On a mouse: the card lifts a little and its photo drifts closer. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .way {
+    transition:
+      translate 300ms var(--ease-out),
+      box-shadow 300ms var(--ease-out);
+  }
+
+  .way:hover {
+    translate: 0 -4px;
+    box-shadow: 0 30px 50px -32px color-mix(in srgb, var(--color-band) 65%, transparent);
+  }
+
+  .wayImage {
+    transition: scale 700ms var(--ease-out);
+  }
+
+  .way:hover .wayImage {
+    scale: 1.04;
+  }
 }
 
 .wayBody {

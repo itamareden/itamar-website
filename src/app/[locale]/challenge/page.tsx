@@ -207,7 +207,7 @@ export default async function ChallengePage() {
           <h2 className={styles.sectionTitle}>
             <Heading heading={c.misconceptions.heading} />
           </h2>
-          <ul className={styles.myths}>
+          <ul className={styles.myths} data-stagger>
             {c.misconceptions.items.map((item) => (
               <li key={item.myth}>
                 <h3>
@@ -225,7 +225,7 @@ export default async function ChallengePage() {
         <h2 className={styles.sectionTitle}>
           <Heading heading={c.how.heading} />
         </h2>
-        <ol className={styles.steps}>
+        <ol className={styles.steps} data-stagger>
           {steps.map((step) => (
             <li key={step.title}>
               <h3>{step.title}</h3>

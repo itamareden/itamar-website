@@ -24,7 +24,7 @@ export default async function EventsPage() {
       {e.events.length === 0 ? (
         <p className={styles.empty}>{e.empty}</p>
       ) : (
-        <ul className={styles.cards}>
+        <ul className={styles.cards} data-stagger>
           {e.events.map((event) => (
             <li key={event.slug} className={styles.card}>
               <p className={styles.label}>{event.label}</p>

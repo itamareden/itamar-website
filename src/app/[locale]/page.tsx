@@ -101,7 +101,7 @@ export default async function Home() {
                 {sections.ways.title} <em>{sections.ways.emphasis}</em>
               </h2>
             </header>
-            <ul className={styles.ways}>
+            <ul className={styles.ways} data-stagger>
               {sections.ways.items.map((way) => (
                 <li key={way.href} className={styles.way}>
                   <div className={styles.wayMedia}>

@@ -165,7 +165,7 @@ export default async function SessionsPage() {
               d="M1000 185C960 183 930 180 900 175C830 163 770 155 700 135C630 115 570 14 500 14C400 14 400 230 300 230C230 230 180 130 100 120C65 116 30 115 0 115"
             />
           </svg>
-          <ol className={styles.steps}>
+          <ol className={styles.steps} data-stagger>
             {s.flow.steps.map((step) => (
               <li key={step.title} className={styles.step}>
                 <h3>{step.title}</h3>

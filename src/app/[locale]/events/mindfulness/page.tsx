@@ -136,7 +136,7 @@ export default async function MindfulnessPage() {
         <h2 className={styles.sectionTitle}>
           {m.how.title} <em>{m.how.emphasis}</em>
         </h2>
-        <ol className={styles.pillars}>
+        <ol className={styles.pillars} data-stagger>
           {m.how.pillars.map((pillar) => (
             <li key={pillar.title}>
               <h3>{pillar.title}</h3>
@@ -156,7 +156,7 @@ export default async function MindfulnessPage() {
               {m.themes.title} <em>{m.themes.emphasis}</em>
             </h2>
           </div>
-          <ul className={styles.themes}>
+          <ul className={styles.themes} data-stagger>
             {m.themes.items.map((theme) => (
               <li
                 key={theme.title}

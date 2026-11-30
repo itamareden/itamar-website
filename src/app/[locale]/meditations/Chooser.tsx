@@ -135,7 +135,7 @@ export function Chooser({ content }: { content: PracticesContent }) {
         <h2 id="others-title" className={styles.othersTitle}>
           {content.othersTitle}
         </h2>
-        <ul className={styles.otherList}>
+        <ul className={styles.otherList} data-stagger>
           {practices.map((p, i) =>
             i === selected ? null : (
               <li key={p.need}>

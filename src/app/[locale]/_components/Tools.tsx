@@ -14,7 +14,7 @@ export function Tools({ content, href }: { content: ToolsContent; href: string }
         <p className={styles.intro}>{content.home.intro}</p>
       </header>
 
-      <ul className={styles.cards}>
+      <ul className={styles.cards} data-stagger>
         {content.tools.map((tool) => (
           <li key={tool.title} className={styles.card}>
             {/* A drawing in a berry circle where there is one, else the icon in its tone. */}

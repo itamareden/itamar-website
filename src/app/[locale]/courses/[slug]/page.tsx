@@ -138,7 +138,7 @@ export default async function CoursePage(props: PageProps<"/[locale]/courses/[sl
           </h2>
           <p className={styles.sectionLead}>{c.gains.lead}</p>
         </header>
-        <ul className={styles.gainList}>
+        <ul className={styles.gainList} data-stagger>
           {c.gains.items.map((item) => (
             <li key={item.title} className={styles.gain}>
               <span className={styles.gainDrawing}>
@@ -187,7 +187,7 @@ export default async function CoursePage(props: PageProps<"/[locale]/courses/[sl
               {c.reviews.title} <em>{c.reviews.emphasis}</em>
             </h2>
           </header>
-          <ul className={styles.reviews}>
+          <ul className={styles.reviews} data-stagger>
             {c.reviews.items.map((review) => (
               // The whole card in English, so the name lines up with the text.
               <li key={review.name} className={styles.review} lang="en" dir="ltr">

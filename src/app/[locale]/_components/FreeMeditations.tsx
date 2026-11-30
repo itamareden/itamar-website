@@ -13,7 +13,7 @@ export function FreeMeditations({ content, href }: { content: MeditationsContent
         <p className={styles.intro}>{content.intro}</p>
       </header>
 
-      <ul className={styles.cards}>
+      <ul className={styles.cards} data-stagger>
         {content.meditations.map((m) => (
           <li key={m.url} className={styles.card}>
             <div className={styles.media}>

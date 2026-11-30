@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { heroImageScript } from "@/components/HeroImage/HeroImage";
 import { siteUrl } from "@/content/seo";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { Reveal } from "@/components/Reveal/Reveal";
 import { getDictionary } from "@/dictionaries";
 import { getDirection, locales } from "@/i18n/config";
 import { getLocale } from "@/i18n/get-locale";
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       <body className={styles.body}>
         <SiteHeader />
         <main className={styles.main}>{children}</main>
+        <Reveal />
         <SiteFooter />
       </body>
     </html>

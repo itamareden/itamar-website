@@ -90,6 +90,34 @@ select {
   outline-offset: 2px;
 }
 
+/* ---- Gentle motion (only for people who haven't asked for less) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Cards that scroll into view play their
+     animation once, at their own pace (see components/Reveal). Until then
+     they wait hidden; with no JavaScript nothing is ever hidden. */
+  [data-reveal="waiting"] {
+    opacity: 0;
+  }
+
+  [data-reveal="shown"] {
+    animation: reveal 900ms var(--ease-out) var(--delay, 0ms) both;
+  }
+
+  /* Buttons give a little when pressed. Matches the module class names
+     that contain "Button"/"button" (e.g. wayButton, .button). */
+  button:active,
+  a[class*="utton"]:active {
+    scale: 0.97;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
 /* Respect users who ask their OS for less motion */
 @media (prefers-reduced-motion: reduce) {
   *,
