@@ -721,9 +721,9 @@
     min-block-size: 100svh; /* svh: the visible height, without the browser bars */
   }
 
-  /* Between the two faces: hers on the left, his in the middle. */
+  /* Leaning towards her face (on the left), with his ear still at the edge. */
   .heroImage {
-    object-position: 35% 50%;
+    object-position: 30% 50%; /* a little more of her, his ear still in */
   }
 
 
@@ -843,5 +843,11 @@
     border-radius: 18px;
     background: rgb(0 0 0 / 0.47);
     box-shadow: 0 0 36px 4px rgb(255 250 244 / 0.42);
+  }
+
+  /* Inside the box the English button needs no lowering: it would hang
+     out over the box's bottom edge. */
+  :global([dir="ltr"]) .heroButton {
+    translate: none;
   }
 }
