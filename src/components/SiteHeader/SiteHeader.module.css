@@ -129,8 +129,8 @@ body:has([data-hero]) .header[data-instant] {
 
 /* The ring mark before the name, sized with the name's text. */
 .mark {
-  width: 1.6em;
-  height: 1.6em;
+  width: 1.28em;
+  height: 1.28em;
   flex: none;
 }
 
