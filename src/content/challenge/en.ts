@@ -46,7 +46,7 @@ export const en: ChallengeContent = {
     button: "Count me in!",
     note: "One email a day, for five days. Unsubscribe any time.",
     newsletter: "I'd also like occasional updates and new content from Itamar",
-    success: "Check your inbox: the welcome email is on its way.",
+    success: "The welcome email is on its way. Check your inbox (sometimes it lands in spam).",
     failed: "Something went wrong and your sign-up wasn't sent. Please try again in a moment, or if it still doesn't work, write to me at itamar@itamareden.love.",
     steps: [
       { title: "Sign up", text: "Leave your email, and the welcome email arrives right away." },
