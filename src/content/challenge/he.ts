@@ -3,7 +3,7 @@ import type { ChallengeContent } from ".";
 // Draft copy, to be refined.
 export const he: ChallengeContent = {
   settings: {
-    mode: "group",
+    mode: "email",
     startDate: null,
     whatsappUrl: "",
   },
