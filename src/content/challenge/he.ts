@@ -1,5 +1,4 @@
 import type { ChallengeContent } from ".";
-import { STAND_IN_AUDIO } from "./stand-in-media";
 
 // Draft copy, to be refined.
 export const he: ChallengeContent = {
@@ -363,7 +362,10 @@ export const he: ChallengeContent = {
         title: "להישאר בחיבור, גם בתנועה",
         playbackId: "qc01m3PdqQPqvtbN775agYvU1yYqD400jc8eElNqLOruc",
       },
-      meditation: { title: "מדיטציה בתנועה", src: STAND_IN_AUDIO },
+      meditation: {
+        title: "מדיטציה בתנועה",
+        src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%204%20-%20Movement%20Meditation.mp3",
+      },
       forTheDay: [
         "אם במהלך היום אתם מרגישים תקיעות, לחץ, אי נוחות או כל תחושה לא נעימה אחרת, נסו לעצור לרגע ולשקשק את הגוף למשך דקה. אם מתחשק לכם, אפשר גם להשמיע קול. שימו לב איך אתם מרגישים לפני ואחרי.",
         "פעם או פעמיים במהלך היום לקחת נשימה עמוקה, ובזמן הנשיפה פשוט להשמיע קול ולשקשק מעט את הגוף, בעדינות. שימו לב איך אתם מרגישים לפני ואחרי.",
