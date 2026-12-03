@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { heroImageScript } from "@/components/HeroImage/HeroImage";
 import { siteUrl } from "@/content/seo";
@@ -52,6 +53,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <main className={styles.main}>{children}</main>
         <Reveal />
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );

@@ -17,7 +17,7 @@ export type PrivacyContent = {
 export const privacy: Record<Locale, PrivacyContent> = {
   he: {
     title: "מדיניות פרטיות",
-    updated: "עודכן לאחרונה: 24 בנובמבר 2026",
+    updated: "עודכן לאחרונה: 3 בדצמבר 2026",
     intro: [
       "האתר הזה שייך לאיתמר אדן. כאן מוסבר בפשטות איזה מידע נאסף כשאתם משתמשים באתר, למה, ומה אפשר לעשות איתו.",
       "לכל שאלה או בקשה: itamar@itamareden.love",
@@ -45,6 +45,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
           "Sender (sender.net): שירות המיילים ששולח את ההודעות מטופס יצירת הקשר ואת מיילי האתגר, ושומר את רשימת הנרשמים.",
           "Vercel: החברה שמארחת את האתר. כמו כל שרת, היא רושמת מידע טכני כמו כתובת IP, לצורך הפעלה ואבטחה.",
           "Mux ו-YouTube: מציגים את הסרטונים באתר. הסרטונים מוטמעים בהגדרות שמצמצמות מעקב.",
+          "Vercel Web Analytics: סטטיסטיקה כללית על הביקורים באתר, כמו אילו דפים נקראים ומאיזו מדינה. הכלי לא משתמש בעוגיות ולא מזהה אתכם באופן אישי.",
         ],
       },
       {
@@ -52,7 +53,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
         text: [
           "האתר שומר עוגייה אחת: השפה שבחרתם, כדי להציג לכם את האתר בשפה הנכונה בפעם הבאה.",
           "באתגר, הימים שהשלמתם נשמרים רק בדפדפן שלכם, במכשיר שלכם. המידע הזה לא נשלח אליי.",
-          "האתר לא משתמש כרגע בכלי פרסום או במעקב סטטיסטי. אם זה ישתנה, הדף הזה יתעדכן.",
+          "האתר לא משתמש כרגע בכלי פרסום. אם זה ישתנה, הדף הזה יתעדכן.",
         ],
       },
       {
@@ -78,7 +79,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
   },
   en: {
     title: "Privacy policy",
-    updated: "Last updated: 24 November 2026",
+    updated: "Last updated: 3 December 2026",
     intro: [
       "This website belongs to Itamar Eden. This page explains, simply, what information is collected when you use the site, why, and what you can do about it.",
       "For any question or request: itamar@itamareden.love",
@@ -106,6 +107,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
           "Sender (sender.net): the email service that delivers contact-form messages and the challenge emails, and keeps the list of subscribers.",
           "Vercel: the company that hosts the site. Like any server, it logs technical information such as IP addresses, to run the site and keep it secure.",
           "Mux and YouTube: they show the site's videos, embedded with settings that limit tracking.",
+          "Vercel Web Analytics: general statistics about visits to the site, such as which pages are read and from which country. It uses no cookies and doesn't identify you personally.",
         ],
       },
       {
@@ -113,7 +115,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
         text: [
           "The site sets one cookie: the language you chose, so the site opens in that language next time.",
           "In the challenge, the days you completed are saved only in your own browser, on your device. That information is never sent to me.",
-          "The site doesn't currently use advertising or analytics tools. If that changes, this page will be updated.",
+          "The site doesn't currently use advertising tools. If that changes, this page will be updated.",
         ],
       },
       {
