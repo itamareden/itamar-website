@@ -680,6 +680,21 @@
   margin-block-start: var(--space-4);
 }
 
+/* The quiet line under the button: the free challenge, for anyone not
+   ready to book. Text with an underlined link, so the button stays the
+   main choice. */
+.closingAside {
+  margin-block-start: var(--space-4);
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.closingAside a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- tablets and phones ---------- */
 
 /* Too narrow for the curve: one thin line down the start side instead. */

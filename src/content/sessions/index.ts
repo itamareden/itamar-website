@@ -61,7 +61,15 @@ export type SessionsContent = {
     note: string;
     items: { question: string; answer: string[] }[];
   };
-  closing: { title: string; emphasis: string; text: string };
+  // challengeLead + challengeLink: a quiet line under the button pointing
+  // to the free challenge, for visitors not ready to book. Empty hides it.
+  closing: {
+    title: string;
+    emphasis: string;
+    text: string;
+    challengeLead: string;
+    challengeLink: string;
+  };
 };
 
 const content: Record<Locale, SessionsContent> = { en, he };

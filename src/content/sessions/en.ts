@@ -172,5 +172,8 @@ export const en: SessionsContent = {
     title: "Let's talk",
     emphasis: "",
     text: "Message me on WhatsApp, and together we'll find the session that's right for you.",
+    // The challenge is Hebrew-only for now.
+    challengeLead: "",
+    challengeLink: "",
   },
 };

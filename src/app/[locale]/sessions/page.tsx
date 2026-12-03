@@ -3,6 +3,7 @@ import { sessionsData } from "@/content/structured-data";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { getSeo } from "@/content/seo";
 import Image from "next/image";
+import Link from "next/link";
 import { HeroImage } from "@/components/HeroImage/HeroImage";
 import { Emphasis } from "@/components/Emphasis/Emphasis";
 import { VoicesSlider } from "@/components/VoicesSlider/VoicesSlider";
@@ -209,6 +210,12 @@ export default async function SessionsPage() {
           </h2>
           <p className={styles.closingText}>{s.closing.text}</p>
           <WhatsAppButton s={s} className={styles.buttonLight} />
+          {s.closing.challengeLink && (
+            <p className={styles.closingAside}>
+              {s.closing.challengeLead}{" "}
+              <Link href={`/${locale}/challenge`}>{s.closing.challengeLink}</Link>
+            </p>
+          )}
         </div>
       </section>
       <JsonLd data={sessionsData(locale, s.faq.items)} />

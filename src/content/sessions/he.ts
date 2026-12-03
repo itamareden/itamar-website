@@ -181,5 +181,7 @@ export const he: SessionsContent = {
     title: "בואו נדבר",
     emphasis: "",
     text: "כתבו לי בוואטסאפ, ונמצא יחד את המפגש שמתאים לכם.",
+    challengeLead: "מתלבטים?",
+    challengeLink: "התחילו מאתגר המדיטציה החינמי, 5 ימים ←",
   },
 };
