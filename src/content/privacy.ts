@@ -46,7 +46,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
           "Sender (sender.net): שירות המיילים ששולח את ההודעות מטופס יצירת הקשר ואת מיילי האתגר, ושומר את רשימת הנרשמים.",
           "Vercel: החברה שמארחת את האתר. כמו כל שרת, היא רושמת מידע טכני כמו כתובת IP, לצורך הפעלה ואבטחה.",
           "Mux ו-YouTube: מציגים את הסרטונים באתר. הסרטונים מוטמעים בהגדרות שמצמצמות מעקב.",
-          "Vercel Web Analytics: סטטיסטיקה כללית על הביקורים באתר, כמו אילו דפים נקראים, מאיזו מדינה וכמה אנשים נרשמו לאתגר. הכלי לא משתמש בעוגיות ולא מזהה אתכם באופן אישי.",
+          "Vercel Web Analytics: סטטיסטיקה כללית על הביקורים באתר, כמו אילו דפים נקראים, מאיזו מדינה וכמה אנשים נרשמו לאתגר ומאיזה דף באתר הגיעו אליו. הכלי לא משתמש בעוגיות ולא מזהה אתכם באופן אישי.",
         ],
       },
       {
@@ -110,7 +110,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
           "Sender (sender.net): the email service that delivers contact-form messages and the challenge emails, and keeps the list of subscribers.",
           "Vercel: the company that hosts the site. Like any server, it logs technical information such as IP addresses, to run the site and keep it secure.",
           "Mux and YouTube: they show the site's videos, embedded with settings that limit tracking.",
-          "Vercel Web Analytics: general statistics about visits to the site, such as which pages are read, from which country, and how many people signed up for the challenge. It uses no cookies and doesn't identify you personally.",
+          "Vercel Web Analytics: general statistics about visits to the site, such as which pages are read, from which country, and how many people signed up for the challenge and which page of the site they came from. It uses no cookies and doesn't identify you personally.",
         ],
       },
       {

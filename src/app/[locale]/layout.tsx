@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { CookieBanner } from "@/components/CookieBanner/CookieBanner";
+import { PageTrail } from "@/components/PageTrail/PageTrail";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { heroImageScript } from "@/components/HeroImage/HeroImage";
 import { siteUrl } from "@/content/seo";
@@ -56,6 +57,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <Reveal />
         <SiteFooter />
         <Analytics />
+        <PageTrail />
         <CookieBanner labels={dict.consent} privacyHref={`/${locale}/privacy`} />
       </body>
     </html>

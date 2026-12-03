@@ -2,6 +2,7 @@
 
 import { track } from "@vercel/analytics";
 import { useActionState, useEffect } from "react";
+import { previousPage } from "@/components/PageTrail/PageTrail";
 import { subscribe, type SignupState } from "../actions";
 import styles from "../page.module.css";
 
@@ -34,11 +35,12 @@ export function SignupForm({ text }: SignupFormProps) {
     formAction(formData);
   }
 
-  // Count the sign-up: a number in Vercel Analytics, and a "Lead" for the
-  // Meta Pixel when it runs. Neither gets the email address.
+  // Count the sign-up: in Vercel Analytics with the page they came from
+  // (e.g. "/sessions"), and as a "Lead" for the Meta Pixel when it runs.
+  // Neither gets the email address.
   useEffect(() => {
     if (state.status !== "success") return;
-    track("Challenge sign-up");
+    track("Challenge sign-up", { from: previousPage() });
     window.fbq?.("track", "Lead");
   }, [state.status]);
 
