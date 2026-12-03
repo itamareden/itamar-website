@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { track } from "@vercel/analytics";
+import { useActionState, useEffect } from "react";
 import { subscribe, type SignupState } from "../actions";
 import styles from "../page.module.css";
 
@@ -26,12 +27,20 @@ const initialState: SignupState = { status: "idle" };
 export function SignupForm({ text }: SignupFormProps) {
   const [state, formAction, pending] = useActionState(subscribe, initialState);
 
-  // The visitor's time zone (e.g. "Asia/Jerusalem"), so day 1 arrives at
-  // 6:00 their time. Read after the first render: the server can't know it.
-  const [timeZone, setTimeZone] = useState("");
+  // Adds the visitor's time zone (e.g. "Asia/Jerusalem") as the form is
+  // sent, so day 1 arrives at 6:00 their time. Only the browser knows it.
+  function submit(formData: FormData) {
+    formData.set("timeZone", Intl.DateTimeFormat().resolvedOptions().timeZone);
+    formAction(formData);
+  }
+
+  // Count the sign-up: a number in Vercel Analytics, and a "Lead" for the
+  // Meta Pixel when it runs. Neither gets the email address.
   useEffect(() => {
-    setTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
-  }, []);
+    if (state.status !== "success") return;
+    track("Challenge sign-up");
+    window.fbq?.("track", "Lead");
+  }, [state.status]);
 
   if (state.status === "success") {
     return (
@@ -42,8 +51,7 @@ export function SignupForm({ text }: SignupFormProps) {
   }
 
   return (
-    <form action={formAction} className={styles.form}>
-      <input type="hidden" name="timeZone" value={timeZone} />
+    <form action={submit} className={styles.form}>
       <div className={styles.signupRow}>
         <input
           name="email"

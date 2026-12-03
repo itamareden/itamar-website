@@ -46,7 +46,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
           "Sender (sender.net): שירות המיילים ששולח את ההודעות מטופס יצירת הקשר ואת מיילי האתגר, ושומר את רשימת הנרשמים.",
           "Vercel: החברה שמארחת את האתר. כמו כל שרת, היא רושמת מידע טכני כמו כתובת IP, לצורך הפעלה ואבטחה.",
           "Mux ו-YouTube: מציגים את הסרטונים באתר. הסרטונים מוטמעים בהגדרות שמצמצמות מעקב.",
-          "Vercel Web Analytics: סטטיסטיקה כללית על הביקורים באתר, כמו אילו דפים נקראים ומאיזו מדינה. הכלי לא משתמש בעוגיות ולא מזהה אתכם באופן אישי.",
+          "Vercel Web Analytics: סטטיסטיקה כללית על הביקורים באתר, כמו אילו דפים נקראים, מאיזו מדינה וכמה אנשים נרשמו לאתגר. הכלי לא משתמש בעוגיות ולא מזהה אתכם באופן אישי.",
         ],
       },
       {
@@ -54,7 +54,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
         text: [
           "האתר עצמו שומר עוגייה אחת: השפה שבחרתם, כדי להציג לכם את האתר בשפה הנכונה בפעם הבאה.",
           "באתגר, הימים שהשלמתם נשמרים רק בדפדפן שלכם, במכשיר שלכם. המידע הזה לא נשלח אליי.",
-          "Meta Pixel: האתר מדווח ל-Meta באילו דפים ביקרתם, כדי שאוכל להציג מודעות באינסטגרם ובפייסבוק לאנשים שכבר מכירים את העבודה שלי. Meta שומרת לשם כך עוגיות בדפדפן. מה שאתם כותבים בטפסים לא נשלח אליה.",
+          "Meta Pixel: האתר מדווח ל-Meta באילו דפים ביקרתם, ואם נרשמתם לאתגר (בלי הפרטים שלכם), כדי שאוכל להציג מודעות באינסטגרם ובפייסבוק לאנשים שכבר מכירים את העבודה שלי. Meta שומרת לשם כך עוגיות בדפדפן. מה שאתם כותבים בטפסים לא נשלח אליה.",
           "באיחוד האירופי ובבריטניה זה קורה רק אחרי שאישרתם בחלונית שבתחתית המסך, והתשובה שלכם נשמרת בדפדפן. בכל מקום אפשר לשנות את הבחירה בכפתור שכאן למטה, או לחסום את זה בהגדרות הדפדפן או בחוסם פרסומות.",
         ],
         cookieSettings: "הגדרות עוגיות",
@@ -110,7 +110,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
           "Sender (sender.net): the email service that delivers contact-form messages and the challenge emails, and keeps the list of subscribers.",
           "Vercel: the company that hosts the site. Like any server, it logs technical information such as IP addresses, to run the site and keep it secure.",
           "Mux and YouTube: they show the site's videos, embedded with settings that limit tracking.",
-          "Vercel Web Analytics: general statistics about visits to the site, such as which pages are read and from which country. It uses no cookies and doesn't identify you personally.",
+          "Vercel Web Analytics: general statistics about visits to the site, such as which pages are read, from which country, and how many people signed up for the challenge. It uses no cookies and doesn't identify you personally.",
         ],
       },
       {
@@ -118,7 +118,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
         text: [
           "The site itself sets one cookie: the language you chose, so the site opens in that language next time.",
           "In the challenge, the days you completed are saved only in your own browser, on your device. That information is never sent to me.",
-          "Meta Pixel: the site tells Meta which pages you visited, so I can show ads on Instagram and Facebook to people who already know my work. Meta keeps cookies in your browser for this. Nothing you type into forms is sent to it.",
+          "Meta Pixel: the site tells Meta which pages you visited, and whether you signed up for the challenge (without your details), so I can show ads on Instagram and Facebook to people who already know my work. Meta keeps cookies in your browser for this. Nothing you type into forms is sent to it.",
           "In the EU and the UK, this happens only after you allow it in the card at the bottom of the screen, and your answer is saved in your browser. Anywhere, you can change your choice with the button below, or block it in your browser settings or with an ad blocker.",
         ],
         cookieSettings: "Cookie settings",
