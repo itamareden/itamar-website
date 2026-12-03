@@ -63,6 +63,13 @@ export const en = {
     text: "The page you're looking for doesn't exist or has moved.",
     home: "Back to the home page",
   },
+  consent: {
+    title: "Shall we stay in touch?",
+    text: "With your permission, optional cookies help me share upcoming courses, events and gatherings with you. It's your choice, and you can change it any time.",
+    accept: "Allow cookies",
+    decline: "No thanks",
+    privacy: "Privacy policy",
+  },
 };
 
 export type Dictionary = typeof en;

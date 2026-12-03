@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { CookieBanner } from "@/components/CookieBanner/CookieBanner";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { heroImageScript } from "@/components/HeroImage/HeroImage";
 import { siteUrl } from "@/content/seo";
@@ -37,6 +38,7 @@ export const dynamicParams = false;
 
 export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
+  const dict = await getDictionary();
 
   return (
     <html lang={locale} dir={getDirection(locale)} className={fontVariables}>
@@ -54,6 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         <Reveal />
         <SiteFooter />
         <Analytics />
+        <CookieBanner labels={dict.consent} privacyHref={`/${locale}/privacy`} />
       </body>
     </html>
   );

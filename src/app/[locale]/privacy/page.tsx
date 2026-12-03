@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CookieSettingsButton } from "@/components/CookieBanner/CookieSettingsButton";
 import { privacy } from "@/content/privacy";
 import { getSeo } from "@/content/seo";
 import { getLocale } from "@/i18n/get-locale";
@@ -27,6 +28,7 @@ export default async function PrivacyPage() {
           {section.text.map((line) => (
             <p key={line}>{line}</p>
           ))}
+          {section.cookieSettings && <CookieSettingsButton label={section.cookieSettings} />}
         </section>
       ))}
     </article>

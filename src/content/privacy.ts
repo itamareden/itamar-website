@@ -11,7 +11,8 @@ export type PrivacyContent = {
   title: string;
   updated: string;
   intro: string[];
-  sections: { heading: string; text: string[] }[];
+  // A section with `cookieSettings` shows the "Cookie settings" button.
+  sections: { heading: string; text: string[]; cookieSettings?: string }[];
 };
 
 export const privacy: Record<Locale, PrivacyContent> = {
@@ -36,7 +37,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
         heading: "איך המידע משמש",
         text: [
           "רק למטרה שבשבילה מסרתם אותו: לענות לכם, ולשלוח את מיילי האתגר ועדכונים מדי פעם, אם נרשמתם אליהם.",
-          "המידע לא נמכר, לא מושכר ולא מועבר לאף אחד לצורכי פרסום.",
+          "הפרטים שמסרתם לא נמכרים, לא מושכרים ולא מועברים לאף אחד לצורכי פרסום.",
         ],
       },
       {
@@ -51,10 +52,12 @@ export const privacy: Record<Locale, PrivacyContent> = {
       {
         heading: "עוגיות (Cookies) ומידע בדפדפן",
         text: [
-          "האתר שומר עוגייה אחת: השפה שבחרתם, כדי להציג לכם את האתר בשפה הנכונה בפעם הבאה.",
+          "האתר עצמו שומר עוגייה אחת: השפה שבחרתם, כדי להציג לכם את האתר בשפה הנכונה בפעם הבאה.",
           "באתגר, הימים שהשלמתם נשמרים רק בדפדפן שלכם, במכשיר שלכם. המידע הזה לא נשלח אליי.",
-          "האתר לא משתמש כרגע בכלי פרסום. אם זה ישתנה, הדף הזה יתעדכן.",
+          "Meta Pixel: האתר מדווח ל-Meta באילו דפים ביקרתם, כדי שאוכל להציג מודעות באינסטגרם ובפייסבוק לאנשים שכבר מכירים את העבודה שלי. Meta שומרת לשם כך עוגיות בדפדפן. מה שאתם כותבים בטפסים לא נשלח אליה.",
+          "באיחוד האירופי ובבריטניה זה קורה רק אחרי שאישרתם בחלונית שבתחתית המסך, והתשובה שלכם נשמרת בדפדפן. בכל מקום אפשר לשנות את הבחירה בכפתור שכאן למטה, או לחסום את זה בהגדרות הדפדפן או בחוסם פרסומות.",
         ],
+        cookieSettings: "הגדרות עוגיות",
       },
       {
         heading: "הזכויות שלכם",
@@ -98,7 +101,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
         heading: "How it is used",
         text: [
           "Only for the purpose you gave it for: to reply to you, and to send the challenge emails and occasional updates, if you signed up for them.",
-          "Your information is never sold, rented or passed on to anyone for advertising.",
+          "The details you give are never sold, rented or passed on to anyone for advertising.",
         ],
       },
       {
@@ -113,10 +116,12 @@ export const privacy: Record<Locale, PrivacyContent> = {
       {
         heading: "Cookies and data in your browser",
         text: [
-          "The site sets one cookie: the language you chose, so the site opens in that language next time.",
+          "The site itself sets one cookie: the language you chose, so the site opens in that language next time.",
           "In the challenge, the days you completed are saved only in your own browser, on your device. That information is never sent to me.",
-          "The site doesn't currently use advertising tools. If that changes, this page will be updated.",
+          "Meta Pixel: the site tells Meta which pages you visited, so I can show ads on Instagram and Facebook to people who already know my work. Meta keeps cookies in your browser for this. Nothing you type into forms is sent to it.",
+          "In the EU and the UK, this happens only after you allow it in the card at the bottom of the screen, and your answer is saved in your browser. Anywhere, you can change your choice with the button below, or block it in your browser settings or with an ad blocker.",
         ],
+        cookieSettings: "Cookie settings",
       },
       {
         heading: "Your rights",
