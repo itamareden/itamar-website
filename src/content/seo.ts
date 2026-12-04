@@ -165,6 +165,19 @@ const indexed: Record<Locale, SeoPage[]> = {
   en: ["home", "about", "sessions", "breathingLife", "contact", "meditations"],
 };
 
+// The picture WhatsApp, Facebook and others show when a page's link is
+// shared: 1200×630 crops of each page's top photo, in public/og/. Pages
+// without their own photo use the home page's.
+const ogImages: Partial<Record<SeoPage, string>> = {
+  home: "/og/home.jpg",
+  about: "/og/about.jpg",
+  sessions: "/og/sessions.jpg",
+  breathingLife: "/og/breathingLife.jpg",
+  challenge: "/og/challenge.jpg",
+  liveCourse: "/og/liveCourse.jpg",
+  contact: "/og/contact.jpg",
+};
+
 export function getSeo(page: SeoPage, locale: Locale): Metadata {
   const index = openToSearch && indexed[locale].includes(page);
   // hreflang: a page indexed in every language names all its versions, so
@@ -175,8 +188,20 @@ export function getSeo(page: SeoPage, locale: Locale): Metadata {
   const languages = inAll
     ? { ...Object.fromEntries(locales.map((l) => [l, `/${l}${paths[page]}`])), "x-default": paths[page] || "/" }
     : undefined;
+  const { title, description } = seo[locale][page];
+  const image = { url: ogImages[page] ?? "/og/home.jpg", width: 1200, height: 630 };
   return {
-    ...seo[locale][page],
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      url: `/${locale}${paths[page]}`,
+      title,
+      description,
+      locale: locale === "he" ? "he_IL" : "en_US",
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
     alternates: { canonical: `/${locale}${paths[page]}`, languages },
     robots: { index, follow: true },
   };
