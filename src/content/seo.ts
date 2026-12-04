@@ -171,7 +171,7 @@ const indexed: Record<Locale, SeoPage[]> = {
 const ogImages: Partial<Record<SeoPage, string>> = {
   home: "/og/home.jpg",
   about: "/og/about.jpg",
-  sessions: "/og/sessions.jpg",
+  sessions: "/og/home.jpg", // the session photo crops badly at this size
   breathingLife: "/og/breathingLife.jpg",
   challenge: "/og/challenge.jpg",
   liveCourse: "/og/liveCourse.jpg",
