@@ -57,6 +57,10 @@ export type EventsContent = {
   weekly: string; // heading above the weekly event on top
   featured: string; // heading above a featured event on top
   upcoming: string; // heading above the board
+  homeTitle: string; // the home page's events section (shown from two events)
+  homeIntro: string;
+  homeButton: string;
+  homeDot: string; // a swipe dot, for screen readers ("Event 2 / 3")
   glance: string; // the date strip on top, shown from four events (weekly included)
   more: string; // a card's link text
   close: string; // the popup's close button (screen readers)
@@ -152,6 +156,10 @@ const he: EventsContent = {
   weekly: "בכל שבוע",
   featured: "בפוקוס",
   upcoming: "בקרוב",
+  homeTitle: "לתרגל יחד",
+  homeIntro: "מפגשים, הרצאות וקורסים שבהם נושמים ומתרגלים יחד, בקבוצה.",
+  homeButton: "לכל האירועים",
+  homeDot: "אירוע",
   glance: "במבט אחד",
   more: "לכל הפרטים",
   close: "סגירה",
@@ -165,6 +173,10 @@ const en: EventsContent = {
   weekly: "Every week",
   featured: "In focus",
   upcoming: "Coming up",
+  homeTitle: "Practise together",
+  homeIntro: "Live gatherings, talks and courses where we breathe and practise as a group.",
+  homeButton: "See all events",
+  homeDot: "Event",
   glance: "At a glance",
   more: "Full details",
   close: "Close",
@@ -214,4 +226,33 @@ export function getEventList(locale: Locale, demoCount = 0, featureDemo = false)
     if (!words || e.hidden || (e.until && e.until < now)) return [];
     return [{ ...e, ...words }];
   });
+}
+
+// The small dark tag on a card: the date of a dated event ("18 / Dec"), or
+// what the event gives itself (e.g. "Thu / Weekly").
+export function tagOf(e: BoardEvent, locale: Locale): { big: string; small: string } | undefined {
+  if (e.tag) return e.tag;
+  const date = e.starts ?? e.until;
+  if (!date) return undefined;
+  const d = new Date(`${date}T12:00:00Z`);
+  return {
+    big: String(d.getUTCDate()),
+    small: d.toLocaleString(locale, { month: "short", timeZone: "UTC" }),
+  };
+}
+
+// The order on the board: weekly events first, then by date.
+const byDate = (a: BoardEvent, b: BoardEvent) =>
+  Number(!a.weekly) - Number(!b.weekly) ||
+  (a.starts ?? a.until ?? "").localeCompare(b.starts ?? b.until ?? "");
+
+// The top event (featured, or else weekly) and the rest of the board in order.
+export function splitBoard(list: BoardEvent[]): { top?: BoardEvent; board: BoardEvent[] } {
+  const top = list.find((e) => e.featured) ?? list.find((e) => e.weekly);
+  return { top, board: list.filter((e) => e !== top).sort(byDate) };
+}
+
+// An event's address: its popup on the board, or its own page.
+export function eventHref(e: BoardEvent, locale: Locale, extra = ""): string {
+  return e.opens === "page" ? `/${locale}/events/${e.slug}` : `/${locale}/events?e=${e.slug}${extra}`;
 }

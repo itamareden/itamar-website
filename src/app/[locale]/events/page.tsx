@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getSeo } from "@/content/seo";
-import { getEventList, getEvents, type BoardEvent } from "@/content/events";
-import type { Locale } from "@/i18n/config";
+import { getEventList, getEvents, eventHref, splitBoard, tagOf, type BoardEvent } from "@/content/events";
 import { getLocale } from "@/i18n/get-locale";
 import { EventDialog } from "./EventDialog";
 import styles from "./page.module.css";
@@ -47,24 +46,6 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   };
 }
 
-// The small dark tag on a card: the date of a dated event ("18 / Dec"), or
-// what the event gives itself (e.g. "Thu / Weekly").
-function tagOf(e: BoardEvent, locale: Locale): { big: string; small: string } | undefined {
-  if (e.tag) return e.tag;
-  const date = e.starts ?? e.until;
-  if (!date) return undefined;
-  const d = new Date(`${date}T12:00:00Z`);
-  return {
-    big: String(d.getUTCDate()),
-    small: d.toLocaleString(locale, { month: "short", timeZone: "UTC" }),
-  };
-}
-
-// The order on the board: weekly events first, then by date.
-const byDate = (a: BoardEvent, b: BoardEvent) =>
-  Number(!a.weekly) - Number(!b.weekly) ||
-  (a.starts ?? a.until ?? "").localeCompare(b.starts ?? b.until ?? "");
-
 // The events board: one event large and dark on top (the featured one, or
 // else the weekly session), the rest as cards hanging from brass rails.
 // A card opens its popup or its own page, as the event says.
@@ -72,8 +53,7 @@ export default async function EventsPage({ searchParams }: Props) {
   const locale = await getLocale();
   const t = getEvents(locale);
   const list = getEventList(locale, ...(await demo(searchParams)));
-  const top = list.find((e) => e.featured) ?? list.find((e) => e.weekly);
-  const board = list.filter((e) => e !== top).sort(byDate);
+  const { top, board } = splitBoard(list);
   const open = await openEvent(searchParams, list);
 
   // Dev server only: preview links keep the sample events (?demo=…).
@@ -83,8 +63,7 @@ export default async function EventsPage({ searchParams }: Props) {
       ? `&demo=${params.demo}${params.featured ? `&featured=${params.featured}` : ""}`
       : "";
   const board_ = `/${locale}/events${keep ? `?${keep.slice(1)}` : ""}`;
-  const href = (e: BoardEvent) =>
-    e.opens === "page" ? `/${locale}/events/${e.slug}` : `/${locale}/events?e=${e.slug}${keep}`;
+  const href = (e: BoardEvent) => eventHref(e, locale, keep);
   // The strip's date: a dated event's day and month, a weekly one's day
   // ("Thursdays", "ימי חמישי").
   const glanceWhen = (e: BoardEvent) => {
