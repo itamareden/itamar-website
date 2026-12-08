@@ -638,21 +638,19 @@
 }
 
 @media (min-width: 64rem) {
+  /* A wide popup so the flyer is large enough to read; it's taller than
+     the screen and scrolls with the text. */
   .dialog:has(.popupPoster) {
-    /* As tall as the popup can be, but never so wide the text gets cramped. */
-    --poster-h: min(100dvh - 3rem, (100vw - 2rem - 38rem) / 0.707);
-    inline-size: min(100% - 2rem, var(--poster-h) * 0.707 + 38rem);
+    inline-size: min(100% - 2rem, max(80vw, 60rem), 80rem);
   }
 
   .popup:has(.popupPoster) {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   }
 
   .popupPoster {
-    position: sticky;
-    inset-block-start: 0;
-    inline-size: auto;
-    block-size: var(--poster-h);
+    align-self: start;
+    inline-size: 100%;
   }
 
   /* A thin brown line between the flyer and the text (the rods' dark brass). */
@@ -712,6 +710,13 @@
 
 .dialog[data-more="true"] .moreBelow button {
   pointer-events: auto;
+}
+
+/* Computers: no need, the scroll bar and the wheel make it clear. */
+@media (min-width: 64rem) {
+  .moreBelow {
+    display: none;
+  }
 }
 
 @keyframes nudge {

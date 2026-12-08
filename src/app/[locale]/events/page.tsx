@@ -190,7 +190,7 @@ export default async function EventsPage({ searchParams }: Props) {
           <div className={styles.popup}>
             {open.poster ? (
               <div className={`${styles.popupImage} ${styles.popupPoster}`}>
-                <Image src={open.poster.src} alt={open.poster.alt} fill sizes="(min-width: 48rem) 40vw, 100vw" />
+                <Image src={open.poster.src} alt={open.poster.alt} fill sizes="(min-width: 100rem) 46rem, (min-width: 64rem) 50vw, 100vw" />
               </div>
             ) : (
               open.image && (
