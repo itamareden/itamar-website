@@ -675,13 +675,6 @@
   padding-block-start: clamp(3.5rem, 6vw, 3.5rem);
 }
 
-/* Under a flyer (stacked), the close button isn't in the text's way. */
-@media (max-width: 63.99rem) {
-  .popupPoster + .popupText {
-    padding-block-start: var(--space-6);
-  }
-}
-
 /* More to read below: the bottom of the popup fades, with an arrow to tap.
    It stays at the popup's bottom edge and leaves at the end. */
 .moreBelow {
