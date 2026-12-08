@@ -59,7 +59,7 @@ const seo: Record<Locale, Record<SeoPage, SeoText>> = {
     events: {
       title: "סדנאות ואירועים | איתמר אדן",
       description:
-        "קורסים, סדנאות ומפגשים קבוצתיים לתרגול מדיטציה, נשימה וחיבור לגוף יחד עם איתמר אדן, אונליין ובקופנגן.",
+        "קורסים, סדנאות ומפגשים קבוצתיים לתרגול מדיטציה, נשימה וחיבור לגוף יחד עם איתמר אדן.",
     },
     liveCourse: {
       title: "קורס מדיטציה לייב אונליין | איתמר אדן",
@@ -110,7 +110,7 @@ const seo: Record<Locale, Record<SeoPage, SeoText>> = {
     events: {
       title: "Workshops and events | Itamar Eden",
       description:
-        "Courses, workshops and group gatherings to practise meditation, breath and embodiment together with Itamar Eden, online and in Koh Phangan.",
+        "Courses, workshops and group gatherings to practise meditation, breath and embodiment together with Itamar Eden.",
     },
     liveCourse: {
       title: "Live online meditation course | Itamar Eden",

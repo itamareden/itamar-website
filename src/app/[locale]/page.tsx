@@ -14,15 +14,26 @@ import { getVoices } from "@/content/voices";
 import { getDictionary } from "@/dictionaries";
 import { getLocale } from "@/i18n/get-locale";
 import { FreeMeditations } from "./_components/FreeMeditations";
+import { HomeEvents } from "./_components/HomeEvents";
 import { Tools } from "./_components/Tools";
 import styles from "./page.module.css";
+
+// Rebuilt at most hourly, so events that have ended leave the home page.
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   return getSeo("home", await getLocale());
 }
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
   const locale = await getLocale();
+  // Dev server only: /?demo=3 previews the events section with sample events.
+  // (Never read on the live site, so the page stays built ahead of time.)
+  const demo = process.env.NODE_ENV === "development" ? Number((await searchParams).demo) || 0 : 0;
   const dict = await getDictionary();
   const sections = getHomeSections(locale);
   const tools = getTools(locale);
@@ -132,6 +143,8 @@ export default async function Home() {
       {voices && (
         <VoicesCarousel content={voices} href={`/${locale}/sessions`} className={styles.voices} />
       )}
+
+      <HomeEvents locale={locale} demo={demo} />
 
       {meditations && <FreeMeditations content={meditations} href={`/${locale}/meditations`} />}
       <JsonLd data={homeData(locale)} />

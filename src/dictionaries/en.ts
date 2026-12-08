@@ -16,9 +16,7 @@ export const en = {
     home: "Home",
     about: "About",
     sessions: "Private sessions",
-    // Empty: no Events link in the English nav and footer while there are
-    // no English events.
-    events: "",
+    events: "Events",
     courses: "Courses",
     practices: "Meditations",
     challenge: "5-Day Challenge",

@@ -15,8 +15,7 @@ export const he: Dictionary = {
     home: "בית",
     about: "אודות",
     sessions: "מפגשים אישיים",
-    // Empty: no Events link in the nav and footer while there are no events.
-    events: "",
+    events: "אירועים",
     courses: "קורסים",
     practices: "מדיטציות",
     challenge: "אתגר 5 ימים",
