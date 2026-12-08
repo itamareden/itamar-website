@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { eventHref, getEventList, getEvents, splitBoard, tagOf } from "@/content/events";
 import type { Locale } from "@/i18n/config";
+import { EventWhen } from "@/components/EventWhen/EventWhen";
 import { SwipeDots } from "./SwipeDots";
 import styles from "./HomeEvents.module.css";
 
@@ -62,8 +63,11 @@ export function HomeEvents({ locale, demo = 0 }: { locale: Locale; demo?: number
                       <Image src={e.image.src} alt={e.image.alt} fill sizes="(min-width: 48rem) 30vw, 70vw" />
                     </span>
                   )}
+                  {e.free && <span className={styles.free}>{t.free}</span>}
                   <span className={styles.cardTitle}>{e.title}</span>
-                  <span className={styles.when}>{e.when}</span>
+                  <span className={styles.when}>
+                    <EventWhen when={e.when} startsAt={e.startsAt} minutes={e.minutes} locale={locale} />
+                  </span>
                 </Link>
               </li>
             );

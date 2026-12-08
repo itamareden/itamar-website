@@ -30,8 +30,15 @@ export type EventText = {
   when: string;
   summary: string;
   tag?: { big: string; small: string }; // the card's dark tag, if not a date
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string }; // the event's photo, on its cards and popup
+  // A flyer: shown whole in the popup (in place of the photo), never on the
+  // cards. `og` is its 1200×630 crop for the link preview (public/og/).
+  poster?: { src: string; alt: string; og?: string };
+  og?: string; // the link preview picture (1200×630 in public/og/), if not the poster's or the photo
   // The popup's extra content (opens: "popup")
+  about?: string[]; // more paragraphs, after the summary
+  expect?: { title: string; items: string[] }; // e.g. "What to expect"
+  practical?: { title: string; items: string[] }; // e.g. "Good to know", after `feel`
   feel?: EventFeel[];
   note?: string; // a short closing line, e.g. "No experience needed"
   actions?: EventAction[];
@@ -43,6 +50,9 @@ export type EventItem = {
   featured?: boolean; // takes the large card at the top of the board
   starts?: string; // "YYYY-MM-DD": first day (for the date tag), if not `until`
   until?: string; // "YYYY-MM-DD": last day it shows (dated events)
+  startsAt?: string; // exact start in UTC ("2026-12-10T13:00:00Z"): shown in each visitor's time zone
+  minutes?: number; // how long it lasts
+  free?: boolean; // shows a "Free" badge
   hidden?: boolean; // written but not shown yet
   opens: "popup" | "page";
   text: Partial<Record<Locale, EventText>>;
@@ -63,6 +73,7 @@ export type EventsContent = {
   homeDot: string; // a swipe dot, for screen readers ("Event 2 / 3")
   glance: string; // the date strip on top, shown from four events (weekly included)
   more: string; // a card's link text
+  free: string; // the badge on free events
   close: string; // the popup's close button (screen readers)
   empty: string; // shown while the board is empty
   site: string; // after an event's name in a shared link's title
@@ -83,6 +94,23 @@ const events: EventItem[] = [
         summary:
           "A guided journey into ease and aliveness through breath, in a safe and supportive space.",
         tag: { big: "Thu", small: "Weekly" },
+        image: {
+          src: "/images/events/rebirthing-room.jpg",
+          alt: "People lying on mats in a bright wooden practice hall, resting after breathwork",
+        },
+        practical: {
+          title: "Good to know",
+          items: [
+            "Small group, up to 10 people, so there's space and attention for each of you",
+            "Come with a light stomach: best to eat at least an hour before",
+            "Wear something comfy you'd happily lie down in",
+          ],
+        },
+        poster: {
+          src: "/images/events/rebirthing-flyer.jpg",
+          alt: "Flyer: Rebirthing Breathwork, Thursdays 12:00–14:00, a weekly group session guided by Itamar",
+          og: "/og/rebirthing.jpg",
+        },
         feel: [
           { word: "Calm", line: "Quiet the overthinking mind", sub: "Connected breath brings you back into your body" },
           { word: "Release", line: "Release what you’ve been holding", sub: "Let stress and stuck emotions move, in a safe space" },
@@ -91,17 +119,34 @@ const events: EventItem[] = [
         note: "No experience needed · Come as you are",
         actions: [
           {
-            label: "Message me for the location",
-            href: whatsapp("Hi Itamar, I'd like to join the Thursday breathwork session"),
+            label: "Message me for details",
+            href: whatsapp("Hi Itamar, I saw the Thursday Rebirthing session on your website and would love to hear more"),
           },
         ],
       },
       he: {
-        label: "מפגש קבוצתי שבועי · פנים אל פנים",
+        label: "מפגש קבוצתי שבועי",
         title: "ריברסינג: נשימה מעגלית",
         when: "ימי חמישי 12:00–14:00",
-        summary: "מסע מודרך אל קלילות וחיוּת דרך הנשימה, במרחב בטוח ותומך.",
-        tag: { big: "ה׳", small: "כל שבוע" },
+        summary: "מסע מודרך אל רוגע וחיוּת דרך הנשימה, במרחב בטוח ותומך.",
+        tag: { big: "ה׳", small: "שבועי" },
+        image: {
+          src: "/images/events/rebirthing-room.jpg",
+          alt: "אנשים שוכבים על מזרנים באולם תרגול מעץ, מלא אור, במנוחה אחרי נשימה",
+        },
+        practical: {
+          title: "טוב לדעת",
+          items: [
+            "קבוצה קטנה, עד 10 משתתפים, כדי שיהיו מקום ותשומת לב לכל אחד ואחת",
+            "כדאי להגיע עם בטן קלה: הארוחה האחרונה לפחות שעה לפני",
+            "בגדים נוחים שנעים לשכב בהם",
+          ],
+        },
+        poster: {
+          src: "/images/events/rebirthing-flyer.jpg",
+          alt: "פלייר: ריברסינג, נשימה מעגלית, בימי חמישי 12:00–14:00, מפגש קבוצתי שבועי בהנחיית איתמר",
+          og: "/og/rebirthing.jpg",
+        },
         feel: [
           { word: "רוגע", line: "להשקיט את המחשבות", sub: "הנשימה המעגלית מחזירה אתכם אל הגוף" },
           { word: "שחרור", line: "לשחרר את מה שהחזקתם", sub: "לתת ללחץ ולרגשות תקועים לנוע, במרחב בטוח" },
@@ -110,10 +155,70 @@ const events: EventItem[] = [
         note: "לא צריך ניסיון קודם · בואו כמו שאתם",
         actions: [
           {
-            label: "שלחו לי הודעה לקבלת המיקום",
-            href: whatsapp("היי איתמר, אשמח להצטרף למפגש הנשימה של יום חמישי"),
+            label: "שלחו לי הודעה לפרטים",
+            href: whatsapp("היי איתמר, ראיתי באתר את מפגש הריברסינג של יום חמישי ואשמח לשמוע פרטים"),
           },
         ],
+      },
+    },
+  },
+  {
+    slug: "stop-waiting-start-living",
+    until: "2026-12-10",
+    startsAt: "2026-12-10T13:00:00Z", // 20:00 Thailand, 15:00 Israel
+    minutes: 45,
+    free: true,
+    opens: "popup",
+    text: {
+      en: {
+        label: "Live talk · Insight Timer",
+        og: "/og/home.jpg",
+        image: {
+          src: "/images/events/stop-waiting.jpg",
+          alt: "A woman leaping barefoot across a field at sunset, arms stretched to the sky",
+        },
+        title: "Stop Waiting, Start Living",
+        when: "Thu 10 Dec · 13:00 GMT · 45 min",
+        summary: "Ending 2026 with one step forward: why we keep postponing our own lives, and how to move past it.",
+        about: [
+          "How many times have you told yourself, “I'll start after…”? After things calm down. After I find the right job. After the new year. And then “after” comes, and there's another one. Without noticing, life becomes a waiting room.",
+          "As 2026 comes to an end, this session is an invitation to stop waiting. Even one small step counts.",
+        ],
+        expect: {
+          title: "What to expect",
+          items: [
+            "A talk on why we delay, and what helps us begin",
+            "Two short writing reflections (bring a pen and paper)",
+            "A guided meditation to help you feel ready for your next step",
+          ],
+        },
+        note: "No experience needed · Come as you are",
+        actions: [{ label: "Join on Insight Timer", href: "https://insig.ht/ZPsEeZkFH8b" }],
+      },
+      he: {
+        label: "הרצאה בלייב · Insight Timer · באנגלית",
+        og: "/og/home.jpg",
+        image: {
+          src: "/images/events/stop-waiting.jpg",
+          alt: "אישה קופצת יחפה בשדה בשקיעה, הידיים מתוחות אל השמיים",
+        },
+        title: "להפסיק לחכות, להתחיל לחיות",
+        when: "חמישי 10 בדצמבר · 15:00 שעון ישראל · 45 דק׳",
+        summary: "לסיים את 2026 בצעד אחד קדימה: למה אנחנו דוחים את החיים שלנו, ואיך עוברים את זה.",
+        about: [
+          "כמה פעמים אמרתם לעצמכם ״אתחיל אחרי…״? אחרי שיירגע. אחרי שאמצא את העבודה הנכונה. אחרי השנה החדשה. ואז ה״אחרי״ מגיע, ויש עוד אחד. בלי לשים לב, החיים הופכים לחדר המתנה.",
+          "לקראת סוף 2026, המפגש הזה הוא הזמנה להפסיק לחכות. גם צעד אחד קטן נחשב.",
+        ],
+        expect: {
+          title: "מה יהיה במפגש",
+          items: [
+            "הרצאה על למה אנחנו דוחים, ומה עוזר להתחיל",
+            "שני תרגילי כתיבה קצרים (הביאו דף ועט)",
+            "מדיטציה מודרכת שתעזור להרגיש מוכנים לצעד הבא",
+          ],
+        },
+        note: "לא צריך ניסיון קודם · ההרצאה באנגלית",
+        actions: [{ label: "להצטרפות ב-Insight Timer", href: "https://insig.ht/ZPsEeZkFH8b" }],
       },
     },
   },
@@ -160,8 +265,9 @@ const he: EventsContent = {
   homeIntro: "מפגשים, הרצאות וקורסים שבהם נושמים ומתרגלים יחד, בקבוצה.",
   homeButton: "לכל האירועים",
   homeDot: "אירוע",
-  glance: "במבט אחד",
+  glance: "במבט מהיר",
   more: "לכל הפרטים",
+  free: "בחינם",
   close: "סגירה",
   empty: "אירועים חדשים יעלו כאן בקרוב.",
   site: "איתמר אדן",
@@ -179,6 +285,7 @@ const en: EventsContent = {
   homeDot: "Event",
   glance: "At a glance",
   more: "Full details",
+  free: "Free",
   close: "Close",
   empty: "New events are on the way.",
   site: "Itamar Eden",

@@ -135,9 +135,30 @@
   transition: background-color var(--transition-fast);
 }
 
-.weekly:hover .weeklyMore,
-.card:hover .more {
+.weekly:hover .weeklyMore {
   background: var(--color-accent-strong);
+}
+
+/* On the board cards the link is a quiet line: the whole card is clickable. */
+.more {
+  margin-block-start: var(--space-1);
+  padding: 0;
+  background: none;
+  color: var(--color-accent-text);
+}
+
+.more::after {
+  content: " →";
+}
+
+.more:dir(rtl)::after {
+  content: " ←";
+}
+
+.card:hover .more {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .weeklyImage {
@@ -159,7 +180,7 @@
 .railBox {
   --gap: clamp(1.5rem, 3vw, 2.25rem);
   position: relative;
-  padding: 0 var(--space-8) var(--space-12);
+  padding: 0 var(--space-8) var(--space-8);
   border: 1px solid var(--color-border);
   border-block-start: 0;
   border-radius: 4px 4px 14px 14px;
@@ -475,6 +496,7 @@
 
 .card {
   position: relative;
+  container-type: inline-size;
   display: grid;
   grid-template-rows: auto 1fr;
   inline-size: 100%;
@@ -486,7 +508,7 @@
 .cardImage {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   border-radius: 12px 12px 0 0;
 }
 
@@ -494,7 +516,7 @@
   display: grid;
   align-content: start;
   gap: var(--space-2);
-  padding: var(--space-6) clamp(var(--space-6), 3vw, var(--space-8)) var(--space-8);
+  padding: var(--space-4) clamp(var(--space-6), 3vw, var(--space-8)) var(--space-6);
 }
 
 .label {
@@ -503,9 +525,13 @@
   color: var(--color-accent-text);
 }
 
+/* Titles scale with the card, so most fit on one line; a long one wraps
+   in balanced lines. */
 .cardTitle {
-  font-size: 1.6rem;
+  font-size: min(1.6rem, 6.3cqi);
+  font-weight: 600;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .when {
@@ -594,6 +620,53 @@
   min-block-size: 18rem;
 }
 
+/* A flyer is shown whole, at its own shape. Stacked (phones, tablets) it
+   sits centred above the text; on wide screens it fills the popup's height
+   at the start side, stays in place while the text scrolls, and the popup
+   is sized so the text keeps a comfortable width beside it. */
+.popupPoster {
+  justify-self: center;
+  inline-size: min(100%, 26rem);
+  min-block-size: 0;
+  aspect-ratio: 1588 / 2246;
+}
+
+@media (min-width: 48rem) {
+  .popup:has(.popupPoster) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .dialog:has(.popupPoster) {
+    /* As tall as the popup can be, but never so wide the text gets cramped. */
+    --poster-h: min(100dvh - 3rem, (100vw - 2rem - 38rem) / 0.707);
+    inline-size: min(100% - 2rem, var(--poster-h) * 0.707 + 38rem);
+  }
+
+  .popup:has(.popupPoster) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .popupPoster {
+    position: sticky;
+    inset-block-start: 0;
+    inline-size: auto;
+    block-size: var(--poster-h);
+  }
+
+  /* A thin brown line between the flyer and the text (the rods' dark brass). */
+  .popupPoster::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 2px;
+    background: var(--color-brass-dark);
+  }
+}
+
+
 .popupText {
   display: grid;
   align-content: start;
@@ -618,6 +691,29 @@
   max-inline-size: 52ch;
   line-height: 1.7;
   color: var(--color-text-muted);
+}
+
+.expect {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--color-border);
+}
+
+.expectTitle {
+  font-size: 1.3rem;
+}
+
+.expectList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.expectList li::marker {
+  color: var(--color-accent-text);
 }
 
 .feel {
@@ -707,4 +803,48 @@
   .dialog[open] {
     animation: none;
   }
+}
+
+/* The "Free" badge: a clay pill. */
+.free {
+  justify-self: start;
+  padding: 0.2em 0.75em;
+  border-radius: var(--radius-pill);
+  background: #eaa178;
+  color: #33281f;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  line-height: 1.6;
+}
+
+.freeLarge {
+  padding: 0.3em 1em;
+  font-size: 1.05rem;
+}
+
+/* Two lined blocks in a row share one line between them. */
+.feel + .expect,
+.expect + .expect {
+  border-block-start: 0;
+  margin-block-start: calc(-1 * var(--space-2));
+}
+
+/* On a board card the badge sits on the photo's top corner, opposite the
+   date tag. */
+.freeOnCard {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  z-index: 1;
+  padding: 0.3em 0.95em;
+  background: var(--color-band);
+  color: #f0b48f;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 14px -4px rgb(0 0 0 / 0.45);
+}
+
+/* Without a photo it stays in the card's flow, above the text. */
+.card:not(:has(.cardImage)) .freeOnCard {
+  position: static;
+  margin: var(--space-6) clamp(var(--space-6), 3vw, var(--space-8)) 0;
 }

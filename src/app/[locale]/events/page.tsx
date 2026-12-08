@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getSeo } from "@/content/seo";
 import { getEventList, getEvents, eventHref, splitBoard, tagOf, type BoardEvent } from "@/content/events";
 import { getLocale } from "@/i18n/get-locale";
+import { EventWhen } from "@/components/EventWhen/EventWhen";
 import { EventDialog } from "./EventDialog";
 import styles from "./page.module.css";
 
@@ -36,7 +37,13 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const event = await openEvent(searchParams, getEventList(locale, ...(await demo(searchParams))));
   if (!event) return base;
   const title = `${event.title} · ${event.when} | ${getEvents(locale).site}`;
-  const images = event.image ? [{ url: event.image.src }] : base.openGraph?.images;
+  // A chosen preview (or a flyer's crop) is 1200×630; a photo goes as it is.
+  const og = event.og ?? event.poster?.og;
+  const images = og
+    ? [{ url: og, width: 1200, height: 630 }]
+    : event.image
+      ? [{ url: event.image.src }]
+      : base.openGraph?.images;
   return {
     ...base,
     title,
@@ -107,7 +114,9 @@ export default async function EventsPage({ searchParams }: Props) {
             <div className={styles.weeklyText}>
               <p className={styles.weeklyLabel}>{top.label}</p>
               <h3 className={styles.weeklyTitle}>{top.title}</h3>
-              <p className={styles.weeklyWhen}>{top.when}</p>
+              <p className={styles.weeklyWhen}>
+                <EventWhen when={top.when} startsAt={top.startsAt} minutes={top.minutes} locale={locale} />
+              </p>
               <p className={styles.weeklySummary}>{top.summary}</p>
               <span className={styles.weeklyMore}>{t.more}</span>
             </div>
@@ -144,6 +153,7 @@ export default async function EventsPage({ searchParams }: Props) {
                             <span className={styles.tagSmall}>{tag.small}</span>
                           </span>
                         )}
+                        {e.free && <span className={`${styles.free} ${styles.freeOnCard}`}>{t.free}</span>}
                         {e.image && (
                           <div className={styles.cardImage}>
                             <Image src={e.image.src} alt={e.image.alt} fill sizes="(min-width: 48rem) 33vw, 100vw" />
@@ -152,7 +162,9 @@ export default async function EventsPage({ searchParams }: Props) {
                         <div className={styles.cardText}>
                           <p className={styles.label}>{e.label}</p>
                           <h3 className={styles.cardTitle}>{e.title}</h3>
-                          <p className={styles.when}>{e.when}</p>
+                          <p className={styles.when}>
+                            <EventWhen when={e.when} startsAt={e.startsAt} minutes={e.minutes} locale={locale} />
+                          </p>
                           <p className={styles.summary}>{e.summary}</p>
                           <span className={styles.more}>{t.more}</span>
                         </div>
@@ -169,16 +181,40 @@ export default async function EventsPage({ searchParams }: Props) {
       {open && (
         <EventDialog closeHref={board_} closeLabel={t.close}>
           <div className={styles.popup}>
-            {open.image && (
-              <div className={styles.popupImage}>
-                <Image src={open.image.src} alt={open.image.alt} fill sizes="(min-width: 48rem) 40vw, 100vw" />
+            {open.poster ? (
+              <div className={`${styles.popupImage} ${styles.popupPoster}`}>
+                <Image src={open.poster.src} alt={open.poster.alt} fill sizes="(min-width: 48rem) 40vw, 100vw" />
               </div>
+            ) : (
+              open.image && (
+                <div className={styles.popupImage}>
+                  <Image src={open.image.src} alt={open.image.alt} fill sizes="(min-width: 48rem) 40vw, 100vw" />
+                </div>
+              )
             )}
             <div className={styles.popupText}>
+              {open.free && <span className={`${styles.free} ${styles.freeLarge}`}>{t.free}</span>}
               <p className={styles.label}>{open.label}</p>
               <h2 className={styles.popupTitle}>{open.title}</h2>
-              <p className={styles.popupWhen}>{open.when}</p>
+              <p className={styles.popupWhen}>
+                <EventWhen when={open.when} startsAt={open.startsAt} minutes={open.minutes} locale={locale} />
+              </p>
               <p className={styles.popupSummary}>{open.summary}</p>
+              {open.about?.map((paragraph) => (
+                <p key={paragraph} className={styles.popupSummary}>
+                  {paragraph}
+                </p>
+              ))}
+              {open.expect && (
+                <div className={styles.expect}>
+                  <h3 className={styles.expectTitle}>{open.expect.title}</h3>
+                  <ul className={styles.expectList}>
+                    {open.expect.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {open.feel && (
                 <dl className={styles.feel}>
                   {open.feel.map((f) => (
@@ -191,6 +227,16 @@ export default async function EventsPage({ searchParams }: Props) {
                     </div>
                   ))}
                 </dl>
+              )}
+              {open.practical && (
+                <div className={styles.expect}>
+                  <h3 className={styles.expectTitle}>{open.practical.title}</h3>
+                  <ul className={styles.expectList}>
+                    {open.practical.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {open.note && <p className={styles.popupNote}>{open.note}</p>}
               {open.actions && (
