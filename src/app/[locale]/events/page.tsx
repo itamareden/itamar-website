@@ -48,7 +48,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     ...base,
     title,
     description: event.summary,
-    openGraph: { ...base.openGraph, title, description: event.summary, images },
+    // The event's own address, so apps that re-read og:url keep this preview.
+    openGraph: {
+      ...base.openGraph,
+      url: `${String(base.openGraph?.url ?? `/${locale}/events`)}?e=${event.slug}`,
+      title,
+      description: event.summary,
+      images,
+    },
     twitter: { ...base.twitter, title, description: event.summary },
   };
 }

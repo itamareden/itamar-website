@@ -23,7 +23,20 @@ export function EventDialog({
 
   useEffect(() => {
     const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    // While there is more to read below, the bottom fades and shows an arrow.
+    const check = () => {
+      const left = dialog.scrollHeight - dialog.scrollTop - dialog.clientHeight;
+      dialog.dataset.more = String(left > 8);
+    };
+    check();
+    dialog.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      dialog.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
   }, []);
 
   const close = () => router.replace(closeHref, { scroll: false });
@@ -44,6 +57,17 @@ export function EventDialog({
         </svg>
       </button>
       {children}
+      <div className={styles.moreBelow} aria-hidden="true">
+        <button
+          type="button"
+          tabIndex={-1}
+          onClick={() => ref.current?.scrollBy({ top: ref.current.clientHeight * 0.6, behavior: "smooth" })}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </div>
     </dialog>
   );
 }

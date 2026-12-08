@@ -31,7 +31,18 @@ export function proxy(request: NextRequest) {
   // so a shared link never lands on an English "not found".
   const locale = isHebrewOnly(pathname) ? "he" : pickLocale(request);
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  // Link-preview bots (WhatsApp, Facebook, Telegram...) don't always follow
+  // a redirect and fall back to the home page's preview: serve them the
+  // page itself at the same address.
+  if (isPreviewBot(request)) return NextResponse.rewrite(url);
   return NextResponse.redirect(url);
+}
+
+function isPreviewBot(request: NextRequest): boolean {
+  const agent = request.headers.get("user-agent") ?? "";
+  return /WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|LinkedInBot|Slackbot|Discordbot|Pinterest|SkypeUriPreview|redditbot|Embedly/i.test(
+    agent,
+  );
 }
 
 // Order of preference: the language they used last time, then the

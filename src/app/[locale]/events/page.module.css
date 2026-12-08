@@ -675,6 +675,58 @@
   padding-block-start: clamp(3.5rem, 6vw, 3.5rem);
 }
 
+/* Under a flyer (stacked), the close button isn't in the text's way. */
+@media (max-width: 63.99rem) {
+  .popupPoster + .popupText {
+    padding-block-start: var(--space-6);
+  }
+}
+
+/* More to read below: the bottom of the popup fades, with an arrow to tap.
+   It stays at the popup's bottom edge and leaves at the end. */
+.moreBelow {
+  position: sticky;
+  inset-block-end: 0;
+  display: grid;
+  place-items: end center;
+  block-size: 5rem;
+  margin-block-start: -5rem;
+  padding-block-end: var(--space-3);
+  background: linear-gradient(transparent, var(--color-background) 75%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.dialog[data-more="true"] .moreBelow {
+  opacity: 1;
+}
+
+.moreBelow button {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-band);
+  color: var(--color-on-band);
+  box-shadow: 0 6px 14px -6px rgb(51 40 31 / 0.6);
+  cursor: pointer;
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+.dialog[data-more="true"] .moreBelow button {
+  pointer-events: auto;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 .popupTitle {
   font-size: clamp(2rem, 4vw, 2.6rem);
   line-height: 1.05;
@@ -800,7 +852,8 @@
     transition: none;
   }
 
-  .dialog[open] {
+  .dialog[open],
+  .moreBelow button {
     animation: none;
   }
 }
