@@ -662,6 +662,21 @@
     inline-size: 2px;
     background: var(--color-brass-dark);
   }
+
+  /* Hebrew too: the flyer on the left, the text on the right (the columns
+     run left to right, the text inside still reads right to left), and
+     the close button over the text. */
+  :global(html[dir="rtl"]) .popup:has(.popupPoster) {
+    direction: ltr;
+  }
+
+  :global(html[dir="rtl"]) .popup:has(.popupPoster) > .popupText {
+    direction: rtl;
+  }
+
+  :global(html[dir="rtl"]) .dialog:has(.popupPoster) > .close {
+    inset-inline: var(--space-4) auto;
+  }
 }
 
 
