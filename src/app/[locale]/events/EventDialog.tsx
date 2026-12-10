@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { trackOpened } from "./trackOpened";
 import styles from "./page.module.css";
 
 /*
@@ -10,10 +11,12 @@ import styles from "./page.module.css";
  * Closing (the X, Esc or a click outside) goes back to the plain board.
  */
 export function EventDialog({
+  slug,
   closeHref,
   closeLabel,
   children,
 }: {
+  slug: string;
   closeHref: string;
   closeLabel: string;
   children: ReactNode;
@@ -38,6 +41,8 @@ export function EventDialog({
       window.removeEventListener("resize", check);
     };
   }, []);
+
+  useEffect(() => trackOpened(slug), [slug]);
 
   const close = () => router.replace(closeHref, { scroll: false });
 

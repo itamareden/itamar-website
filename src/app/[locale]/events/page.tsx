@@ -186,7 +186,7 @@ export default async function EventsPage({ searchParams }: Props) {
       </section>
 
       {open && (
-        <EventDialog closeHref={board_} closeLabel={t.close}>
+        <EventDialog slug={open.slug} closeHref={board_} closeLabel={t.close}>
           <div className={styles.popup}>
             {open.poster ? (
               <div className={`${styles.popupImage} ${styles.popupPoster}`}>
