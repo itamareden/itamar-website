@@ -164,9 +164,9 @@ const events: EventItem[] = [
   },
   {
     slug: "stop-waiting-start-living",
-    until: "2026-12-10",
-    startsAt: "2026-12-10T13:00:00Z", // 20:00 Thailand, 15:00 Israel
-    minutes: 45,
+    until: "2026-12-14",
+    startsAt: "2026-12-14T04:00:00Z", // 11:00 Thailand, 06:00 Israel
+    minutes: 60,
     free: true,
     opens: "popup",
     text: {
@@ -178,7 +178,7 @@ const events: EventItem[] = [
           alt: "A woman leaping barefoot across a field at sunset, arms stretched to the sky",
         },
         title: "Stop Waiting, Start Living",
-        when: "Thu 10 Dec · 13:00 GMT · 45 min",
+        when: "Mon 14 Dec · 04:00 GMT · 60 min",
         summary: "Ending 2026 with one step forward: why we keep postponing our own lives, and how to move past it.",
         about: [
           "How many times have you told yourself, “I'll start after…”? After things calm down. After I find the right job. After the new year. And then “after” comes, and there's another one. Without noticing, life becomes a waiting room.",
@@ -193,7 +193,7 @@ const events: EventItem[] = [
           ],
         },
         note: "No experience needed · Come as you are",
-        actions: [{ label: "Join on Insight Timer", href: "https://insig.ht/ZPsEeZkFH8b" }],
+        actions: [{ label: "Join on Insight Timer", href: "https://insig.ht/RnOly7jqM8b" }],
       },
       he: {
         label: "הרצאה בלייב · Insight Timer · באנגלית",
@@ -203,7 +203,7 @@ const events: EventItem[] = [
           alt: "אישה קופצת יחפה בשדה בשקיעה, הידיים מתוחות אל השמיים",
         },
         title: "להפסיק לחכות, להתחיל לחיות",
-        when: "חמישי 10 בדצמבר · 15:00 שעון ישראל · 45 דק׳",
+        when: "שני 14 בדצמבר · 06:00 שעון ישראל · 60 דק׳",
         summary: "לסיים את 2026 בצעד אחד קדימה: למה אנחנו דוחים את החיים שלנו, ואיך עוברים את זה.",
         about: [
           "כמה פעמים אמרתם לעצמכם ״אתחיל אחרי…״? אחרי שיירגע. אחרי שאמצא את העבודה הנכונה. אחרי השנה החדשה. ואז ה״אחרי״ מגיע, ויש עוד אחד. בלי לשים לב, החיים הופכים לחדר המתנה.",
@@ -218,7 +218,7 @@ const events: EventItem[] = [
           ],
         },
         note: "לא צריך ניסיון קודם · ההרצאה באנגלית",
-        actions: [{ label: "להצטרפות ב-Insight Timer", href: "https://insig.ht/ZPsEeZkFH8b" }],
+        actions: [{ label: "להצטרפות ב-Insight Timer", href: "https://insig.ht/RnOly7jqM8b" }],
       },
     },
   },
