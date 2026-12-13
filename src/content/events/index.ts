@@ -179,7 +179,10 @@ const events: EventItem[] = [
         label: "Group session · In person",
         when: "Mon 14 Dec · 15:00–17:00",
         tag: undefined, // the date instead of "Thu / Weekly"
-        poster: undefined, // the flyer says Thursdays
+        poster: {
+          src: "/images/events/rebirthing-flyer-14-dec.jpg",
+          alt: "Flyer: Rebirthing Breathwork, Monday 14 Dec 15:00–17:00, a group session guided by Itamar",
+        },
         actions: [
           {
             label: "Message me for details",
@@ -192,7 +195,10 @@ const events: EventItem[] = [
         label: "מפגש קבוצתי",
         when: "שני 14 בדצמבר · 15:00–17:00",
         tag: undefined,
-        poster: undefined,
+        poster: {
+          src: "/images/events/rebirthing-flyer-14-dec.jpg",
+          alt: "פלייר: ריברסינג, נשימה מעגלית, יום שני 14 בדצמבר 15:00–17:00, מפגש קבוצתי בהנחיית איתמר",
+        },
         actions: [
           {
             label: "שלחו לי הודעה לפרטים",
