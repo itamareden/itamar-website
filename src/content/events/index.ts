@@ -9,7 +9,8 @@ import type { Locale } from "@/i18n/config";
  * - The top of the board holds one event, large and dark: the one marked
  *   `featured` (e.g. the live course while it's open), or else the weekly
  *   session. Everything else hangs on the board below, weekly first.
- * - `weekly` events never expire.
+ * - `weekly` events never expire. `pausedUntil` hides one for a while
+ *   (e.g. a week it moves to another day), and it returns by itself.
  * - Dated events drop off by themselves the day after `until` (the page
  *   reads the date on every visit).
  * - `opens: "popup"` shows the details in a large popup with its own link
@@ -47,6 +48,7 @@ export type EventText = {
 export type EventItem = {
   slug: string;
   weekly?: boolean;
+  pausedUntil?: string; // "YYYY-MM-DD": a weekly event stays hidden up to and including this day
   featured?: boolean; // takes the large card at the top of the board
   starts?: string; // "YYYY-MM-DD": first day (for the date tag), if not `until`
   until?: string; // "YYYY-MM-DD": last day it shows (dated events)
@@ -81,82 +83,120 @@ export type EventsContent = {
 
 const whatsapp = (text: string) => `https://wa.me/972546353567?text=${encodeURIComponent(text)}`;
 
+// The weekly Rebirthing session's words, shared with one-off dates.
+const rebirthingText: Record<"en" | "he", EventText> = {
+  en: {
+    label: "Weekly group session · In person",
+    title: "Rebirthing Breathwork",
+    when: "Thursdays 12:00–14:00",
+    summary:
+      "A guided journey into ease and aliveness through breath, in a safe and supportive space.",
+    tag: { big: "Thu", small: "Weekly" },
+    image: {
+      src: "/images/events/rebirthing-room.jpg",
+      alt: "People lying on mats in a bright wooden practice hall, resting after breathwork",
+    },
+    practical: {
+      title: "Good to know",
+      items: [
+        "Small group, up to 10 people, so there's space and attention for each of you",
+        "Come with a light stomach: best to eat at least an hour before",
+        "Wear something comfy you'd happily lie down in",
+      ],
+    },
+    poster: {
+      src: "/images/events/rebirthing-flyer.jpg",
+      alt: "Flyer: Rebirthing Breathwork, Thursdays 12:00–14:00, a weekly group session guided by Itamar",
+      og: "/og/rebirthing.jpg",
+    },
+    feel: [
+      { word: "Calm", line: "Quiet the overthinking mind", sub: "Connected breath brings you back into your body" },
+      { word: "Release", line: "Release what you’ve been holding", sub: "Let stress and stuck emotions move, in a safe space" },
+      { word: "Alive", line: "Leave lighter and more alive", sub: "Deep relaxation and an open heart" },
+    ],
+    note: "No experience needed · Come as you are",
+    actions: [
+      {
+        label: "Message me for details",
+        href: whatsapp("Hi Itamar, I saw the Thursday Rebirthing session on your website and would love to hear more"),
+      },
+    ],
+  },
+  he: {
+    label: "מפגש קבוצתי שבועי",
+    title: "ריברסינג: נשימה מעגלית",
+    when: "ימי חמישי 12:00–14:00",
+    summary: "מסע מודרך אל רוגע וחיוּת דרך הנשימה, במרחב בטוח ותומך.",
+    tag: { big: "ה׳", small: "שבועי" },
+    image: {
+      src: "/images/events/rebirthing-room.jpg",
+      alt: "אנשים שוכבים על מזרנים באולם תרגול מעץ, מלא אור, במנוחה אחרי נשימה",
+    },
+    practical: {
+      title: "טוב לדעת",
+      items: [
+        "קבוצה קטנה, עד 10 משתתפים, כדי שיהיו מקום ותשומת לב לכל אחד ואחת",
+        "כדאי להגיע עם בטן קלה: הארוחה האחרונה לפחות שעה לפני",
+        "בגדים נוחים שנעים לשכב בהם",
+      ],
+    },
+    poster: {
+      src: "/images/events/rebirthing-flyer.jpg",
+      alt: "פלייר: ריברסינג, נשימה מעגלית, בימי חמישי 12:00–14:00, מפגש קבוצתי שבועי בהנחיית איתמר",
+      og: "/og/rebirthing.jpg",
+    },
+    feel: [
+      { word: "רוגע", line: "להשקיט את המחשבות", sub: "הנשימה המעגלית מחזירה אתכם אל הגוף" },
+      { word: "שחרור", line: "לשחרר את מה שהחזקתם", sub: "לתת ללחץ ולרגשות תקועים לנוע, במרחב בטוח" },
+      { word: "חיוּת", line: "לצאת קלילים וחיים יותר", sub: "הרפיה עמוקה ולב פתוח" },
+    ],
+    note: "לא צריך ניסיון קודם · בואו כמו שאתם",
+    actions: [
+      {
+        label: "שלחו לי הודעה לפרטים",
+        href: whatsapp("היי איתמר, ראיתי באתר את מפגש הריברסינג של יום חמישי ואשמח לשמוע פרטים"),
+      },
+    ],
+  },
+};
+
 const events: EventItem[] = [
   {
     slug: "rebirthing-breathwork",
     weekly: true,
     opens: "popup",
+    pausedUntil: "2026-12-17", // the week of 14 Dec it's on Monday instead (below)
+    text: rebirthingText,
+  },
+  // This week only: Monday instead of Thursday (the weekly one is paused above).
+  {
+    slug: "rebirthing-breathwork-14-dec",
+    until: "2026-12-14",
+    opens: "popup",
     text: {
       en: {
-        label: "Weekly group session · In person",
-        title: "Rebirthing Breathwork",
-        when: "Thursdays 12:00–14:00",
-        summary:
-          "A guided journey into ease and aliveness through breath, in a safe and supportive space.",
-        tag: { big: "Thu", small: "Weekly" },
-        image: {
-          src: "/images/events/rebirthing-room.jpg",
-          alt: "People lying on mats in a bright wooden practice hall, resting after breathwork",
-        },
-        practical: {
-          title: "Good to know",
-          items: [
-            "Small group, up to 10 people, so there's space and attention for each of you",
-            "Come with a light stomach: best to eat at least an hour before",
-            "Wear something comfy you'd happily lie down in",
-          ],
-        },
-        poster: {
-          src: "/images/events/rebirthing-flyer.jpg",
-          alt: "Flyer: Rebirthing Breathwork, Thursdays 12:00–14:00, a weekly group session guided by Itamar",
-          og: "/og/rebirthing.jpg",
-        },
-        feel: [
-          { word: "Calm", line: "Quiet the overthinking mind", sub: "Connected breath brings you back into your body" },
-          { word: "Release", line: "Release what you’ve been holding", sub: "Let stress and stuck emotions move, in a safe space" },
-          { word: "Alive", line: "Leave lighter and more alive", sub: "Deep relaxation and an open heart" },
-        ],
-        note: "No experience needed · Come as you are",
+        ...rebirthingText.en,
+        label: "Group session · In person",
+        when: "Mon 14 Dec · 15:00–17:00",
+        tag: undefined, // the date instead of "Thu / Weekly"
+        poster: undefined, // the flyer says Thursdays
         actions: [
           {
             label: "Message me for details",
-            href: whatsapp("Hi Itamar, I saw the Thursday Rebirthing session on your website and would love to hear more"),
+            href: whatsapp("Hi Itamar, I saw the Monday Rebirthing session on your website and would love to hear more"),
           },
         ],
       },
       he: {
-        label: "מפגש קבוצתי שבועי",
-        title: "ריברסינג: נשימה מעגלית",
-        when: "ימי חמישי 12:00–14:00",
-        summary: "מסע מודרך אל רוגע וחיוּת דרך הנשימה, במרחב בטוח ותומך.",
-        tag: { big: "ה׳", small: "שבועי" },
-        image: {
-          src: "/images/events/rebirthing-room.jpg",
-          alt: "אנשים שוכבים על מזרנים באולם תרגול מעץ, מלא אור, במנוחה אחרי נשימה",
-        },
-        practical: {
-          title: "טוב לדעת",
-          items: [
-            "קבוצה קטנה, עד 10 משתתפים, כדי שיהיו מקום ותשומת לב לכל אחד ואחת",
-            "כדאי להגיע עם בטן קלה: הארוחה האחרונה לפחות שעה לפני",
-            "בגדים נוחים שנעים לשכב בהם",
-          ],
-        },
-        poster: {
-          src: "/images/events/rebirthing-flyer.jpg",
-          alt: "פלייר: ריברסינג, נשימה מעגלית, בימי חמישי 12:00–14:00, מפגש קבוצתי שבועי בהנחיית איתמר",
-          og: "/og/rebirthing.jpg",
-        },
-        feel: [
-          { word: "רוגע", line: "להשקיט את המחשבות", sub: "הנשימה המעגלית מחזירה אתכם אל הגוף" },
-          { word: "שחרור", line: "לשחרר את מה שהחזקתם", sub: "לתת ללחץ ולרגשות תקועים לנוע, במרחב בטוח" },
-          { word: "חיוּת", line: "לצאת קלילים וחיים יותר", sub: "הרפיה עמוקה ולב פתוח" },
-        ],
-        note: "לא צריך ניסיון קודם · בואו כמו שאתם",
+        ...rebirthingText.he,
+        label: "מפגש קבוצתי",
+        when: "שני 14 בדצמבר · 15:00–17:00",
+        tag: undefined,
+        poster: undefined,
         actions: [
           {
             label: "שלחו לי הודעה לפרטים",
-            href: whatsapp("היי איתמר, ראיתי באתר את מפגש הריברסינג של יום חמישי ואשמח לשמוע פרטים"),
+            href: whatsapp("היי איתמר, ראיתי באתר את מפגש הריברסינג של יום שני ואשמח לשמוע פרטים"),
           },
         ],
       },
@@ -330,7 +370,7 @@ export function getEventList(locale: Locale, demoCount = 0, featureDemo = false)
       : [];
   return [...events, ...extra].flatMap(({ text, ...e }) => {
     const words = text[locale];
-    if (!words || e.hidden || (e.until && e.until < now)) return [];
+    if (!words || e.hidden || (e.until && e.until < now) || (e.pausedUntil && now <= e.pausedUntil)) return [];
     return [{ ...e, ...words }];
   });
 }

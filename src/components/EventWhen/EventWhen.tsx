@@ -25,9 +25,10 @@ export function EventWhen({
   useEffect(() => {
     if (!startsAt) return;
     const parts = new Intl.DateTimeFormat(locale === "he" ? "he-IL" : "en-GB", {
-      weekday: "short",
+      // Hebrew in full ("שני 14 בדצמבר"), as the written dates are; English short ("Mon 14 Dec").
+      weekday: locale === "he" ? "long" : "short",
       day: "numeric",
-      month: "short",
+      month: locale === "he" ? "long" : "short",
       hour: "2-digit",
       minute: "2-digit",
       hourCycle: "h23",
@@ -36,7 +37,7 @@ export function EventWhen({
     const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
     const day =
       locale === "he"
-        ? `${part("weekday")} ${part("day")} ב${part("month")}`
+        ? `${part("weekday").replace(/^יום /, "")} ${part("day")} ב${part("month")}`
         : `${part("weekday")} ${part("day")} ${part("month")}`;
     const time = `${part("hour")}:${part("minute")}`;
     const zone = part("timeZoneName");
