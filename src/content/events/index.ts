@@ -34,7 +34,8 @@ export type EventText = {
   image?: { src: string; alt: string }; // the event's photo, on its cards and popup
   // A flyer: shown whole in the popup (in place of the photo), never on the
   // cards. `og` is its 1200×630 crop for the link preview (public/og/).
-  poster?: { src: string; alt: string; og?: string };
+  // `ratio` is its shape if it isn't the usual upright one, e.g. "1 / 1".
+  poster?: { src: string; alt: string; og?: string; ratio?: string };
   og?: string; // the link preview picture (1200×630 in public/og/), if not the poster's or the photo
   // The popup's extra content (opens: "popup")
   about?: string[]; // more paragraphs, after the summary
@@ -165,44 +166,123 @@ const events: EventItem[] = [
     slug: "rebirthing-breathwork",
     weekly: true,
     opens: "popup",
-    pausedUntil: "2026-12-17", // the week of 14 Dec it's on Monday instead (below)
+    hidden: true, // not every week for now: single dates below. Remove to bring it back
     text: rebirthingText,
   },
-  // This week only: Monday instead of Thursday (the weekly one is paused above).
+  // A single date of the weekly session, with the date on its flyer.
   {
-    slug: "rebirthing-breathwork-14-dec",
-    until: "2026-12-14",
+    slug: "rebirthing-breathwork-24-dec",
+    until: "2026-12-24",
     opens: "popup",
     text: {
       en: {
         ...rebirthingText.en,
         label: "Group session · In person",
-        when: "Mon 14 Dec · 15:00–17:00",
+        when: "Thu 24 Dec · 12:00–14:00",
         tag: undefined, // the date instead of "Thu / Weekly"
         poster: {
-          src: "/images/events/rebirthing-flyer-14-dec.jpg",
-          alt: "Flyer: Rebirthing Breathwork, Monday 14 Dec 15:00–17:00, a group session guided by Itamar",
+          src: "/images/events/rebirthing-flyer-24-dec.jpg",
+          alt: "Flyer: Rebirthing Breathwork, Thursday 24 Dec 12:00–14:00, a group session guided by Itamar",
+          og: "/og/rebirthing.jpg",
         },
-        actions: [
-          {
-            label: "Message me for details",
-            href: whatsapp("Hi Itamar, I saw the Monday Rebirthing session on your website and would love to hear more"),
-          },
-        ],
       },
       he: {
         ...rebirthingText.he,
         label: "מפגש קבוצתי",
-        when: "שני 14 בדצמבר · 15:00–17:00",
+        when: "חמישי 24 בדצמבר · 12:00–14:00",
         tag: undefined,
         poster: {
-          src: "/images/events/rebirthing-flyer-14-dec.jpg",
-          alt: "פלייר: ריברסינג, נשימה מעגלית, יום שני 14 בדצמבר 15:00–17:00, מפגש קבוצתי בהנחיית איתמר",
+          src: "/images/events/rebirthing-flyer-24-dec.jpg",
+          alt: "פלייר: ריברסינג, נשימה מעגלית, יום חמישי 24 בדצמבר 12:00–14:00, מפגש קבוצתי בהנחיית איתמר",
+          og: "/og/rebirthing.jpg",
         },
+      },
+    },
+  },
+  {
+    slug: "manifestation-journey",
+    until: "2026-12-23",
+    opens: "popup",
+    text: {
+      en: {
+        label: "Workshop · In person",
+        title: "Manifestation Journey",
+        when: "Wed 23 Dec · 15:00–18:30",
+        summary: "An afternoon of meditation, writing and breath, to get clear on the life you want and start moving towards it.",
+        image: {
+          src: "/images/events/manifestation-photos.jpg",
+          alt: "A collage of dreams: a family on the beach, a home with a pool, a wedding, a musician on stage, turquoise water",
+        },
+        poster: {
+          src: "/images/events/manifestation-flyer-en.jpg",
+          alt: "Flyer: Manifestation Journey, meditation, writing and breathwork, with a collage of dreams",
+          og: "/og/manifestation-en.jpg",
+          ratio: "1 / 1",
+        },
+        about: [
+          "The truth is, we’re creating our reality in every single moment. And still, it’s often not quite the one we’d pick if we had a magic button.",
+          "There’s no such button, but we have far more influence than we tend to think. In this workshop we’ll slow down, listen to what we truly want, and create real movement towards it.",
+        ],
+        expect: {
+          title: "What we’ll explore",
+          items: [
+            "The key principles of manifestation",
+            "Where we trip ourselves up along the way",
+            "The qualities worth growing to create the life we want",
+          ],
+        },
+        feel: [
+          { word: "Vision", line: "Guided visualisation meditation", sub: "To see and feel the life you truly want" },
+          { word: "Clarity", line: "Journaling", sub: "To put your dreams into words, and see what stands in the way" },
+          { word: "Release", line: "Rebirthing breathwork", sub: "To release emotional blocks from the body and make room for the new" },
+        ],
+        practical: { title: "Good to know", items: ["Come in comfortable clothes"] },
+        note: "No experience needed · Come as you are",
         actions: [
           {
-            label: "שלחו לי הודעה לפרטים",
-            href: whatsapp("היי איתמר, ראיתי באתר את מפגש הריברסינג של יום שני ואשמח לשמוע פרטים"),
+            label: "Message me to sign up",
+            href: whatsapp("Hi Itamar, I’d love to join the Manifestation Journey workshop on Wednesday 23 Dec. Could you send me the details?"),
+          },
+        ],
+      },
+      he: {
+        label: "סדנה · פנים אל פנים",
+        title: "יצירת מציאות",
+        when: "רביעי 23 בדצמבר · 15:00–18:30",
+        summary: "אחר צהריים של מדיטציה, כתיבה ונשימה, כדי להתחבר לחיים שאתם רוצים ולהתחיל לנוע לעברם.",
+        image: {
+          src: "/images/events/manifestation-photos.jpg",
+          alt: "קולאז׳ של חלומות: משפחה על החוף, בית עם בריכה, חתונה, מוזיקאי על הבמה, מים בצבע טורקיז",
+        },
+        poster: {
+          src: "/images/events/manifestation-flyer-he.jpg",
+          alt: "פלייר: סדנת יצירת מציאות, מדיטציה מונחית, כתיבה ונשימות ריברסינג, עם קולאז׳ של חלומות",
+          og: "/og/manifestation-he.jpg",
+          ratio: "1 / 1",
+        },
+        about: [
+          "האמת היא שאנחנו יוצרים את המציאות שלנו בכל רגע ורגע. ובכל זאת, לרוב זאת לא בדיוק המציאות שהיינו בוחרים אם היה לנו כפתור קסם.",
+          "כפתור כזה אין, אבל יש לנו הרבה יותר השפעה ממה שנדמה. בסדנה נאט רגע, נקשיב למה שאנחנו באמת רוצים, ונתחיל לנוע לשם.",
+        ],
+        expect: {
+          title: "מה נחקור יחד",
+          items: [
+            "הדגשים החשובים ביצירת מציאות",
+            "איפה אנחנו שמים לעצמנו רגליים",
+            "אילו איכויות כדאי לטפח כדי ליצור את החיים שאנחנו רוצים",
+          ],
+        },
+        feel: [
+          { word: "חזון", line: "מדיטציית דמיון מודרך", sub: "לראות ולהרגיש את החיים שאתם באמת רוצים" },
+          { word: "בהירות", line: "כתיבה אישית", sub: "לתת לחלומות מילים, ולראות מה עומד בדרך" },
+          { word: "שחרור", line: "נשימות ריברסינג", sub: "לשחרר חסמים רגשיים מהגוף ולפנות מקום לחדש" },
+        ],
+        practical: { title: "טוב לדעת", items: ["מומלץ להגיע בבגדים נוחים"] },
+        note: "לא צריך ניסיון קודם · בואו כמו שאתם",
+        actions: [
+          {
+            label: "שלחו לי הודעה להרשמה",
+            href: whatsapp("היי איתמר, אשמח להצטרף לסדנת יצירת מציאות ביום רביעי 23 בדצמבר. אפשר לקבל פרטים?"),
           },
         ],
       },

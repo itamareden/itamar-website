@@ -189,7 +189,7 @@ export default async function EventsPage({ searchParams }: Props) {
         <EventDialog slug={open.slug} closeHref={board_} closeLabel={t.close}>
           <div className={styles.popup}>
             {open.poster ? (
-              <div className={`${styles.popupImage} ${styles.popupPoster}`}>
+              <div className={`${styles.popupImage} ${styles.popupPoster}`} style={{ aspectRatio: open.poster.ratio }} data-short={open.poster.ratio ? true : undefined}>
                 <Image src={open.poster.src} alt={open.poster.alt} fill quality={90} sizes="(min-width: 100rem) 46rem, (min-width: 64rem) 50vw, 100vw" />
               </div>
             ) : (

@@ -663,6 +663,26 @@
     background: var(--color-brass-dark);
   }
 
+  /* A shorter flyer (square) stays in view while the text scrolls, and the
+     brown line runs the popup's full height, along the text. */
+  .popup:has(.popupPoster[data-short]) {
+    /* never taller than the popup itself, so the whole flyer is in view */
+    grid-template-columns: min(56%, 100dvh - 3rem) minmax(0, 1fr);
+  }
+
+  .popupPoster[data-short] {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  .popupPoster[data-short]::after {
+    content: none;
+  }
+
+  .popupPoster[data-short] + .popupText {
+    border-left: 2px solid var(--color-brass-dark);
+  }
+
   /* Hebrew too: the flyer on the left, the text on the right (the columns
      run left to right, the text inside still reads right to left), and
      the close button over the text. */
@@ -890,6 +910,7 @@
 
 /* Two lined blocks in a row share one line between them. */
 .feel + .expect,
+.expect + .feel,
 .expect + .expect {
   border-block-start: 0;
   margin-block-start: calc(-1 * var(--space-2));
