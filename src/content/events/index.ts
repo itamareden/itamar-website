@@ -161,6 +161,89 @@ const rebirthingText: Record<"en" | "he", EventText> = {
   },
 };
 
+// The Manifestation Journey workshop, year-end edition (Dec 2026). Each date
+// is its own card, with the date in its sign-up message.
+function manifestationYearEnd(d: {
+  slug: string;
+  until: string;
+  whenEn: string;
+  whenHe: string;
+  dayEn: string;
+  dayHe: string;
+}): EventItem {
+  return {
+    slug: d.slug,
+    until: d.until,
+    opens: "popup",
+    text: {
+      en: {
+        label: "Year-end workshop · In person",
+        title: "Manifestation Journey",
+        when: d.whenEn,
+        summary: "As the year draws to a close, pause, dream boldly, and choose the life you’re ready to create in 2027.",
+        image: {
+          src: "/images/events/manifestation-photos.jpg",
+          alt: "A collage of dreams: a family on the beach, a home with a pool, a wedding, a musician on stage, turquoise water",
+        },
+        poster: {
+          src: "/images/events/manifestation-flyer-en.jpg",
+          alt: "Flyer: Manifestation Journey, meditation, writing and breathwork, with a collage of dreams",
+          og: "/og/manifestation-en.jpg",
+          ratio: "1 / 1",
+        },
+        about: [
+          "A new year is an invitation. What will you carry forward, and what are you ready to release? Together we’ll make room to dream big, listen to the body, and leave with a clear sense of where you’re headed.",
+        ],
+        feel: [
+          { word: "Vision", line: "Guided visualisation meditation", sub: "To see and feel the life you truly want" },
+          { word: "Clarity", line: "Journaling and a letter to yourself", sub: "To name what you truly want" },
+          { word: "Release", line: "Rebirthing breathwork", sub: "To release emotional blocks from the body and make room for the new" },
+        ],
+        practical: { title: "Good to know", items: ["Come in comfortable clothes"] },
+        note: "No experience needed · Come as you are",
+        actions: [
+          {
+            label: "Message me to sign up",
+            href: whatsapp(`Hi Itamar, I’d love to join the year-end Manifestation Journey on ${d.dayEn}. Could you send me the details?`),
+          },
+        ],
+      },
+      he: {
+        label: "סדנת סוף שנה · פנים אל פנים",
+        title: "יצירת מציאות",
+        when: d.whenHe,
+        summary: "לפני שהשנה נסגרת: לעצור, לחלום בגדול, ולבחור באומץ את החיים שאתם רוצים לחיות ב-2027.",
+        image: {
+          src: "/images/events/manifestation-photos.jpg",
+          alt: "קולאז׳ של חלומות: משפחה על החוף, בית עם בריכה, חתונה, מוזיקאי על הבמה, מים בצבע טורקיז",
+        },
+        poster: {
+          src: "/images/events/manifestation-flyer-he.jpg",
+          alt: "פלייר: סדנת יצירת מציאות, מדיטציה מונחית, כתיבה ונשימות ריברסינג, עם קולאז׳ של חלומות",
+          og: "/og/manifestation-he.jpg",
+          ratio: "1 / 1",
+        },
+        about: [
+          "השנה החדשה היא הזמנה. מה תבחרו לקחת איתכם הלאה, ומה אתם מוכנים לשחרר? בסדנה ניתן לעצמנו מקום לחלום בגדול, להקשיב לגוף, ולצאת עם תחושה ברורה של הכיוון.",
+        ],
+        feel: [
+          { word: "חזון", line: "מדיטציית דמיון מודרך", sub: "לראות ולהרגיש את החיים שאתם באמת רוצים" },
+          { word: "בהירות", line: "כתיבה אישית ומכתב לעצמכם", sub: "לתת מילים למה שאתם רוצים" },
+          { word: "שחרור", line: "נשימות ריברסינג", sub: "לשחרר חסמים רגשיים מהגוף ולפנות מקום לחדש" },
+        ],
+        practical: { title: "טוב לדעת", items: ["מומלץ להגיע בבגדים נוחים"] },
+        note: "לא צריך ניסיון קודם · בואו כמו שאתם",
+        actions: [
+          {
+            label: "שלחו לי הודעה להרשמה",
+            href: whatsapp(`היי איתמר, אשמח להצטרף לסדנת יצירת מציאות לסוף השנה ביום ${d.dayHe}. אפשר לקבל פרטים?`),
+          },
+        ],
+      },
+    },
+  };
+}
+
 const events: EventItem[] = [
   {
     slug: "rebirthing-breathwork",
@@ -199,95 +282,23 @@ const events: EventItem[] = [
       },
     },
   },
-  {
-    slug: "manifestation-journey",
-    until: "2026-12-23",
-    opens: "popup",
-    text: {
-      en: {
-        label: "Workshop · In person",
-        title: "Manifestation Journey",
-        when: "Wed 23 Dec · 15:00–18:30",
-        summary: "An afternoon of meditation, writing and breath, to get clear on the life you want and start moving towards it.",
-        image: {
-          src: "/images/events/manifestation-photos.jpg",
-          alt: "A collage of dreams: a family on the beach, a home with a pool, a wedding, a musician on stage, turquoise water",
-        },
-        poster: {
-          src: "/images/events/manifestation-flyer-en.jpg",
-          alt: "Flyer: Manifestation Journey, meditation, writing and breathwork, with a collage of dreams",
-          og: "/og/manifestation-en.jpg",
-          ratio: "1 / 1",
-        },
-        about: [
-          "The truth is, we’re creating our reality in every single moment. And still, it’s often not quite the one we’d pick if we had a magic button.",
-          "There’s no such button, but we have far more influence than we tend to think. In this workshop we’ll slow down, listen to what we truly want, and create real movement towards it.",
-        ],
-        expect: {
-          title: "What we’ll explore",
-          items: [
-            "The key principles of manifestation",
-            "Where we trip ourselves up along the way",
-            "The qualities worth growing to create the life we want",
-          ],
-        },
-        feel: [
-          { word: "Vision", line: "Guided visualisation meditation", sub: "To see and feel the life you truly want" },
-          { word: "Clarity", line: "Journaling", sub: "To put your dreams into words, and see what stands in the way" },
-          { word: "Release", line: "Rebirthing breathwork", sub: "To release emotional blocks from the body and make room for the new" },
-        ],
-        practical: { title: "Good to know", items: ["Come in comfortable clothes"] },
-        note: "No experience needed · Come as you are",
-        actions: [
-          {
-            label: "Message me to sign up",
-            href: whatsapp("Hi Itamar, I’d love to join the Manifestation Journey workshop on Wednesday 23 Dec. Could you send me the details?"),
-          },
-        ],
-      },
-      he: {
-        label: "סדנה · פנים אל פנים",
-        title: "יצירת מציאות",
-        when: "רביעי 23 בדצמבר · 15:00–18:30",
-        summary: "אחר צהריים של מדיטציה, כתיבה ונשימה, כדי להתחבר לחיים שאתם רוצים ולהתחיל לנוע לעברם.",
-        image: {
-          src: "/images/events/manifestation-photos.jpg",
-          alt: "קולאז׳ של חלומות: משפחה על החוף, בית עם בריכה, חתונה, מוזיקאי על הבמה, מים בצבע טורקיז",
-        },
-        poster: {
-          src: "/images/events/manifestation-flyer-he.jpg",
-          alt: "פלייר: סדנת יצירת מציאות, מדיטציה מונחית, כתיבה ונשימות ריברסינג, עם קולאז׳ של חלומות",
-          og: "/og/manifestation-he.jpg",
-          ratio: "1 / 1",
-        },
-        about: [
-          "האמת היא שאנחנו יוצרים את המציאות שלנו בכל רגע ורגע. ובכל זאת, לרוב זאת לא בדיוק המציאות שהיינו בוחרים אם היה לנו כפתור קסם.",
-          "כפתור כזה אין, אבל יש לנו הרבה יותר השפעה ממה שנדמה. בסדנה נאט רגע, נקשיב למה שאנחנו באמת רוצים, ונתחיל לנוע לשם.",
-        ],
-        expect: {
-          title: "מה נחקור יחד",
-          items: [
-            "הדגשים החשובים ביצירת מציאות",
-            "איפה אנחנו שמים לעצמנו רגליים",
-            "אילו איכויות כדאי לטפח כדי ליצור את החיים שאנחנו רוצים",
-          ],
-        },
-        feel: [
-          { word: "חזון", line: "מדיטציית דמיון מודרך", sub: "לראות ולהרגיש את החיים שאתם באמת רוצים" },
-          { word: "בהירות", line: "כתיבה אישית", sub: "לתת לחלומות מילים, ולראות מה עומד בדרך" },
-          { word: "שחרור", line: "נשימות ריברסינג", sub: "לשחרר חסמים רגשיים מהגוף ולפנות מקום לחדש" },
-        ],
-        practical: { title: "טוב לדעת", items: ["מומלץ להגיע בבגדים נוחים"] },
-        note: "לא צריך ניסיון קודם · בואו כמו שאתם",
-        actions: [
-          {
-            label: "שלחו לי הודעה להרשמה",
-            href: whatsapp("היי איתמר, אשמח להצטרף לסדנת יצירת מציאות ביום רביעי 23 בדצמבר. אפשר לקבל פרטים?"),
-          },
-        ],
-      },
-    },
-  },
+  // The Manifestation Journey, year-end edition: two dates.
+  manifestationYearEnd({
+    slug: "manifestation-journey-29-dec",
+    until: "2026-12-29",
+    whenEn: "Tue 29 Dec · 11:30–14:30",
+    whenHe: "שלישי 29 בדצמבר · 11:30–14:30",
+    dayEn: "Tuesday 29 Dec",
+    dayHe: "שלישי 29 בדצמבר",
+  }),
+  manifestationYearEnd({
+    slug: "manifestation-journey-31-dec",
+    until: "2026-12-31",
+    whenEn: "Thu 31 Dec · 12:00–15:00",
+    whenHe: "חמישי 31 בדצמבר · 12:00–15:00",
+    dayEn: "Thursday 31 Dec",
+    dayHe: "חמישי 31 בדצמבר",
+  }),
   {
     slug: "stop-waiting-start-living",
     until: "2026-12-14",
