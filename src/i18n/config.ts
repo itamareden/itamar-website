@@ -38,7 +38,7 @@ export function getDirection(locale: Locale) {
  * Their other-language addresses show "not found", and the language
  * switcher isn't shown on them. Remove a path once its translation is ready.
  */
-const hebrewOnlyPaths = ["/challenge", "/events/mindfulness"];
+const hebrewOnlyPaths = ["/events/mindfulness"];
 
 export function isHebrewOnly(path: string) {
   return hebrewOnlyPaths.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));

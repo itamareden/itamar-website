@@ -48,7 +48,7 @@ export default async function Home({
         title={dict.home.heroTitle}
         titleEmphasis={dict.home.heroTitleEmphasis}
         lines={dict.home.heroLines}
-        // No button while heroCta is empty (English, until the challenge is translated).
+        // No button while heroCta is empty.
         cta={dict.home.heroCta ? { href: `/${locale}/challenge`, label: dict.home.heroCta } : undefined}
       />
 

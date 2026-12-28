@@ -438,6 +438,7 @@
 
 .factValue {
   font-family: var(--font-heading);
+  font-variant-numeric: lining-nums; /* full-height digits in the English serif */
   font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   line-height: 1.1;
   color: var(--color-accent);
@@ -603,6 +604,40 @@
 
 .heroEmail + .isThisYouBand {
   margin-block-start: 0;
+}
+
+/* English, wide screens: the text sits on the right of the photo, as in
+   Hebrew, where the photo is shaded and Itamar stays clear. The copy is
+   kept short enough for one line per sentence. */
+@media (width > 60rem) {
+  :global([dir="ltr"]) .heroEmail .heroText {
+    inline-size: min(28rem, 42vw);
+    margin-inline: auto clamp(1.5rem, 8vw, 12rem);
+    padding-inline: 0;
+    padding-block-start: 6rem; /* always clear of the header */
+  }
+
+  :global([dir="ltr"]) .heroEmail .heroTitle {
+    max-inline-size: none;
+    font-size: clamp(2.6rem, 3.6vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  :global([dir="ltr"]) .heroEmail .heroTitle em {
+    font-size: 1.06em; /* as wide as the sign-up box below */
+    white-space: nowrap; /* the gold line stays on one line */
+  }
+
+  /* White: the gold gets lost on the bright leaves at this size. */
+  :global([dir="ltr"]) .heroEmail .eyebrow {
+    margin-block-end: var(--space-4);
+    color: var(--color-on-photo);
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--color-band) 60%, transparent);
+  }
+
+  :global([dir="ltr"]) .heroEmail .heroSignup {
+    margin-block-start: calc(var(--space-8) + 32px);
+  }
 }
 
 /* Phones: a compact box, so the photo (and Itamar) stays visible above it.

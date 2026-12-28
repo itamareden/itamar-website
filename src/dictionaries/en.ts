@@ -36,8 +36,7 @@ export const en = {
       "Learning to listen to your inner voice and being your own guide.",
       "Letting go and trusting as a way of life.",
     ],
-    // Empty: no hero button until the challenge has English.
-    heroCta: "",
+    heroCta: "Start the free challenge",
     heroImageAlt:
       "Itamar sitting cross-legged on a rock in a forest stream, arms wrapped around himself, eyes closed",
   },

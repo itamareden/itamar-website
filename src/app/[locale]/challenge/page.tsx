@@ -7,7 +7,7 @@ import { HeroImage } from "@/components/HeroImage/HeroImage";
 import Link from "next/link";
 import { connection } from "next/server";
 import { getChallenge } from "@/content/challenge";
-import type { Locale } from "@/i18n/config";
+import { getDirection, type Locale } from "@/i18n/config";
 import { getLocale } from "@/i18n/get-locale";
 import { Emphasis } from "@/components/Emphasis/Emphasis";
 import { Heading } from "./_components/Heading";
@@ -258,7 +258,7 @@ export default async function ChallengePage() {
                 </p>
               ))}
               <Link href={`/${locale}/about`} className={styles.guideLink}>
-                {c.guide.link} ←
+                {c.guide.link} {getDirection(locale) === "rtl" ? "←" : "→"}
               </Link>
             </div>
           </div>
