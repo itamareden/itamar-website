@@ -67,14 +67,13 @@ export const en: ChallengeContent = {
     text: "If you found yourself in one of these lines, **this challenge is for you.**",
   },
   note: {
-    heading: { title: "In the end, meditation is", emphasis: "a matter of momentum." },
+    heading: { title: "Meditation is all about", emphasis: "momentum." },
     text: [
-      "Look, friends, just between us, most of you have probably heard quite a bit about meditation, and maybe even tried to practise a few times. But something still didn't click. It hasn't become part of your life yet. And that's quite natural. The beginning is the challenging part.",
-      "As with many things in life, meditation asks us to create some positive movement: to start practising every day, and cross a certain threshold where it begins to feel more natural. And yes, **even fun!**",
-      "That's really why I'm running this challenge. To help you start creating that movement, so that meditation doesn't stay something you know you should do, but **becomes something you really want to do.**",
+      "Let's be honest. You've probably heard plenty about meditation. Maybe you've even tried it a few times, and it never quite stuck. That's completely natural. Getting started is the hardest part.",
+      "It's a bit like being on a swing. The first few pushes take some effort, and then it starts to carry you. A few minutes today, a few more tomorrow, and one day you notice that it feels natural. **Even fun!**",
+      "That's why I created this challenge: to help you with those first few pushes, until you find your own rhythm. And meditation goes from something you know is good for you to **something you really want to do.**",
     ],
-    closing:
-      "A daily meditation practice may be the greatest gift you can give yourself. And I say this from experience: it's truly worth it!",
+    closing: "A daily meditation practice may be the greatest gift you can give yourself. And I say this from experience: it's truly worth it!",
   },
   takeaways: {
     kicker: "What you'll take from the challenge",
