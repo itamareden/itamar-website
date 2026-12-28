@@ -71,12 +71,12 @@ export default async function ChallengePage() {
 
   // The light button on the dark bands: the WhatsApp link in group mode;
   // in email mode, a jump back to the sign-up card at the top.
-  const joinOrSignup =
+  const joinOrSignup = (label: string) =>
     mode === "group" ? (
       joinButton(`${styles.button} ${styles.buttonLight}`)
     ) : (
       <a href="#join" className={`${styles.button} ${styles.buttonLight}`}>
-        {c.email.button}
+        {label}
       </a>
     );
 
@@ -197,7 +197,7 @@ export default async function ChallengePage() {
               </li>
             ))}
           </ul>
-          <div className={styles.takeawaysAction}>{joinOrSignup}</div>
+          <div className={styles.takeawaysAction}>{joinOrSignup(c.email.button)}</div>
         </div>
       </section>
 
@@ -296,7 +296,7 @@ export default async function ChallengePage() {
               ? `${c.group.countdown(nextStart.daysLeft)} · ${c.closing.text}`
               : c.closing.text}
           </p>
-          {joinOrSignup}
+          {joinOrSignup(c.email.closingButton ?? c.email.button)}
         </div>
       </section>
       <JsonLd data={challengeData(locale, faq)} />

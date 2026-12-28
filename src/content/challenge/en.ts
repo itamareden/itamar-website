@@ -43,7 +43,8 @@ export const en: ChallengeContent = {
     meta: "Free · a few minutes a day",
     emailLabel: "Your email address",
     emailPlaceholder: "Your email address",
-    button: "Count me in!",
+    button: "Yes, I'm in!",
+    closingButton: "Let's do this!",
     note: "One email a day, for five days. Unsubscribe any time.",
     newsletter: "I'd also like occasional updates from Itamar",
     success: "The welcome email is on its way. Check your inbox (sometimes it lands in spam).",
@@ -80,11 +81,11 @@ export const en: ChallengeContent = {
     heading: { title: "Tools", emphasis: "for everyday life" },
     text: "Discover how to bring more moments of presence into everyday life, with simple practices you can come back to long after the challenge is over.",
     items: [
-      { label: "Breath", text: "Using your breath to bring more calm into everyday life" },
-      { label: "Body", text: "Listening to your body and noticing what you feel and need" },
-      { label: "Thoughts", text: "Making a little space from your thoughts, so not every thought runs you" },
-      { label: "Movement", text: "Shaking off tension and stuckness with movement and sound, even in a minute" },
-      { label: "Letting go", text: "Letting go of the struggle with what is, and meeting life with more ease" },
+      { label: "Breath", text: "Use your breath to bring more calm into everyday life" },
+      { label: "Body", text: "Learn to listen to the wisdom of your body and let it guide you" },
+      { label: "Thoughts", text: "Watch your thoughts come and go, and choose which ones to follow" },
+      { label: "Movement", text: "Release tension and stuck energy through movement and sound, even in one minute" },
+      { label: "Letting go", text: "Let go of control, and meet life with more ease and trust" },
     ],
   },
   how: { kicker: "How it works", heading: { title: "Simple,", emphasis: "one day at a time" } },
@@ -104,16 +105,16 @@ export const en: ChallengeContent = {
     imageAlt: "Itamar smiling",
   },
   misconceptions: {
-    kicker: "Let's clear things up",
+    kicker: "Let's bust some myths",
     heading: { title: "Common beliefs", emphasis: "that might hold you back" },
     items: [
       {
         myth: "You need to stop thinking",
-        truth: "In meditation, there's no need to stop your thoughts. Thoughts are part of meditation: sometimes they settle and sometimes they keep running. The moment you notice you've been swept away by a thought is already a moment of awareness, and from there you can gently come back.",
+        truth: "You don't need to stop your thoughts. Thoughts are part of the meditation: sometimes they go quiet, and sometimes they don't. The moment you notice you've been swept away by a thought is already a moment of awareness, and from there you can gently come back.",
       },
       {
-        myth: "I'm not the meditating type",
-        truth: "You don't need to be a monk or an especially calm person to meditate. Even if you're restless, curious or sceptical, you can find the meditation that suits you. Meditation can also be done in movement or through dance. As you try things out, you'll discover what works for you.",
+        myth: "I'm not a meditation person",
+        truth: "You don't need to be a monk, or a naturally calm person, to meditate. Restless, curious or sceptical, there's a meditation out there for you. It can even be moving or dancing. Try a few, and you'll discover what works for you.",
       },
       {
         myth: "I don't have time to meditate",

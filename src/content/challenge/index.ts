@@ -81,6 +81,7 @@ export type ChallengeContent = {
     emailLabel: string; // read out by screen readers; the field shows the placeholder
     emailPlaceholder: string;
     button: string;
+    closingButton?: string; // the last button on the page; without it, the same as button
     note: string; // the small line under the button: what they'll get
     newsletter: string; // the optional box for occasional updates (unticked)
     success: string;
