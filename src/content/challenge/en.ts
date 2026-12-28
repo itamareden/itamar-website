@@ -94,10 +94,10 @@ export const en: ChallengeContent = {
     heading: { title: "Nice to", emphasis: "meet you" },
     text: [
       "Hi, I'm Itamar. I guide meditation, breathwork and movement, and I accompany people on a journey of empowerment and connection with themselves.",
-      "My first encounter with meditation was in 2013, when my neck locked up badly. In the first days every movement hurt, and a few months went by before it fully let go. It was as if my body was saying out loud what I didn't want to hear: that I was holding a lot of tension inside.",
+      "My first encounter with meditation was in 2013, when my neck got so stiff I could barely move it. In the first days every movement hurt, and a few months went by before it fully let go. It was as if my body was saying out loud what I didn't want to hear: that I was holding a lot of tension inside.",
       "I didn't really understand what meditation was or what I was supposed to do, but I knew I needed a change, so I was willing to try. Honestly, it didn't last long. I practised a few times, but something didn't click, and it became something I did only rarely.",
-      "A few years later, in 2018, I had an anxiety attack that shook me. It came out of nowhere, it was very frightening, and all I wanted was for it never to come back. And just like in 2013, life decided a change was needed, only this time it was far more fundamental.",
-      "On the advice of a very dear woman who was guiding me at the time, I started practising every day. What began as 10 minutes a day became a practice that is still with me today, one that has given me so much and changed the way I see myself and the world. Today there is more quiet in my experience. Challenging thoughts still come, but they have less of a hold on me, and I know how to come back to presence.",
+      "A few years later, in 2018, I had an anxiety attack that shook me. It came out of nowhere, it was very frightening, and all I wanted was for it to never come back. And just like in 2013, life decided a change was needed, only this time it went much deeper.",
+      "On the advice of a very dear woman who was guiding me at the time, I started practising every day. What began as 10 minutes a day became a practice that is still with me today, one that has given me so much and changed the way I see myself and the world. Today I feel more peace inside. Challenging thoughts still come, but they have less of a hold on me, and I know how to come back to the here and now.",
       "It's funny to say it now, but that anxiety attack was one of the best things that ever happened to me. What was then the most frightening thing I had ever been through became something I'm deeply grateful for.",
       "Back then I didn't understand much about meditation. I discovered the \"how\" and the \"why\" by trying things out, and I would have loved someone to guide me at the start. That's where this challenge comes from: to give you a simple, pleasant start, with guidance and a little company along the way. An invitation to begin right now, out of curiosity. It's so much more fun that way.",
     ],
@@ -137,11 +137,9 @@ export const en: ChallengeContent = {
   faq: {
     title: "Common questions",
     items: [
-      { question: "What language is the challenge in?", answer: "English. All the challenge content, including the videos, guided meditations and group, is in English.", mode: "group" },
-      { question: "What language is the challenge in?", answer: "English. All the challenge content, including the videos and guided meditations, is in English.", mode: "email" },
       { question: "When is the best time to practise?", answer: "Whenever suits you! Morning, evening or any other moment when you have a little time for yourself. Mornings and evenings can be especially lovely for meditation, but what matters most is finding a time that works for you." },
       { question: "What if I miss a day?", answer: "That's fine, it can happen. Simply pick up where you left off, when you're able to. Of course it's worth trying to keep up a daily rhythm, because the idea is to build momentum and bring meditation into our lives as a habit." },
-      { question: "Do I need to prepare anything?", answer: "Just find a quiet corner where you can enjoy a few minutes without interruptions. It's worth having a cushion, mat or chair that's comfortable to sit on. Headphones can make the experience even better, but they're completely optional." },
+      { question: "Do I need to prepare anything?", answer: "Just find a quiet place where you can enjoy a few minutes without interruptions. It's worth having a cushion, mat or chair that's comfortable to sit on. Headphones can make the experience even better, but they're completely optional." },
       { question: "Is the challenge also for people who are experienced in meditation?", answer: "Of course! Even if you already have some meditation experience, the challenge can be a chance to discover new approaches, go deeper into the experience or get a little nudge back into practice." },
       { question: "Can I take part in the challenge without sharing in the group?", answer: "Absolutely. You can simply receive the content and practise in your own time, without sharing or replying. Each day there will be a short window for questions and sharing, and the rest of the time the group will be closed to messages. You can also mute notifications and check in whenever it suits you.", mode: "group" },
       { question: "When does each email arrive?", answer: "The welcome email arrives right after you sign up, and on each of the next five days an email arrives at 6:00 in the morning, with the link to that day's practice.", mode: "email" },
@@ -151,7 +149,7 @@ export const en: ChallengeContent = {
   },
   closing: {
     heading: { title: "Ready to", emphasis: "begin?" },
-    text: "Five days, about fifteen minutes each.",
+    text: "Five days, fifteen minutes a day, just for you.",
   },
   practice: {
     kicker: "5-Day Challenge",
@@ -192,7 +190,7 @@ export const en: ChallengeContent = {
       heading: "How to prepare for the journey",
       items: [
         {
-          title: "Find your corner",
+          title: "Find your space",
           text: [
             "Look for a quiet, pleasant place where you can take a few minutes for yourself. If you can, practise in the same place throughout the challenge. Over time it can become a familiar spot that invites you to pause and reconnect with yourself.",
           ],
@@ -220,7 +218,7 @@ export const en: ChallengeContent = {
       text: [
         "We begin our journey with the breath, something so basic to our lives that we hardly ever stop to notice it.",
         "Today we'll use the breath as an anchor, a way to come back to this moment and be a little more present with what's happening inside us. And perhaps we'll discover that even something as simple and familiar as the breath can open a door to a different experience.",
-        "Before we begin, watch the short introduction video, then find yourself a quiet corner and a position that feels comfortable. You're welcome to use headphones if you like.",
+        "Before we begin, watch the short introduction video, then find yourself a quiet place and a position that feels comfortable. You're welcome to use headphones if you like.",
         "And when you're ready, simply give yourself a few minutes to be with your breath, with curiosity and without expectations, and see what happens when we just pause for a moment and listen.",
       ],
       video: { title: "The breath as an anchor to this moment", playbackId: STAND_IN_VIDEO },
@@ -235,7 +233,7 @@ export const en: ChallengeContent = {
       text: [
         "Our journey continues. Yesterday our anchor was the breath, and today we'll explore another one: the body.",
         "Our body is so much more than we usually think. It can be our compass, help us listen to what's happening inside us, and open a door to knowing ourselves more deeply and living with more freedom.",
-        "Before we begin, watch the short introduction video, then find yourself a quiet corner and a position that feels comfortable. You're welcome to use headphones if you like.",
+        "Before we begin, watch the short introduction video, then find yourself a quiet place and a position that feels comfortable. You're welcome to use headphones if you like.",
         "And when you're ready, give yourself a few minutes to turn your attention inward and listen to the sensations in your body. Put your expectations aside and come and enjoy.",
       ],
       video: { title: "The body as an inner compass", playbackId: STAND_IN_VIDEO },
@@ -252,7 +250,7 @@ export const en: ChallengeContent = {
         "We've already reached day three of our journey, and today we'll explore another part of our inner world: our thoughts.",
         "We all know those moments when our thoughts sweep us away, into stories about the past, plans for the future or all sorts of other places, and sometimes we don't even notice it's happening.",
         "Today we'll try to meet our thoughts a little differently. Instead of being carried away by them or trying to change them, we'll simply watch them with curiosity, without resistance. Like a guest who comes to visit, we can let a thought arrive, stay as long as it likes, and continue on its way.",
-        "Before we begin, watch the short introduction video, then find yourself a quiet corner and a position that feels comfortable. You're welcome to use headphones if you like.",
+        "Before we begin, watch the short introduction video, then find yourself a quiet place and a position that feels comfortable. You're welcome to use headphones if you like.",
         "And when you're ready, give yourself a few minutes to watch your thoughts, without trying to control them or change anything. **Just like sitting in a cinema, come with curiosity to see what film your mind is making for you today, and let it entertain you.**",
       ],
       video: { title: "Meeting your thoughts with curiosity", playbackId: STAND_IN_VIDEO },
@@ -288,7 +286,7 @@ export const en: ChallengeContent = {
         "We're used to trying to understand, plan, solve and change. Even when we do stop to meditate, sometimes we still expect something to happen: to feel different, to manage to relax, or to reach some kind of insight. As if even in these moments there's something we need to do or achieve.",
         "But what happens when we put all of that down for a moment? When we're not trying to get anywhere, not looking for a particular experience, and don't need this moment to be any different from what it is?",
         "That's exactly what we'll explore today. We'll put our expectations aside and simply let go of all effort.\nNothing needs to change. Everything can stay exactly as it is.",
-        "Before we begin, watch the short introduction video, then find yourself a quiet corner and a position that feels comfortable. We'll do today's meditation sitting, and you're welcome to use headphones if you like.",
+        "Before we begin, watch the short introduction video, then find yourself a quiet place and a position that feels comfortable. We'll do today's meditation sitting, and you're welcome to use headphones if you like.",
       ],
       video: { title: "Letting things simply be", playbackId: STAND_IN_VIDEO },
       meditation: { title: "Meditation: Letting go", src: STAND_IN_AUDIO },
