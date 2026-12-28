@@ -33,7 +33,7 @@ export const en: ChallengeContent = {
     button: "Join the WhatsApp group",
     steps: [
       { title: "Join the group", text: "Tap the button and join the WhatsApp group, which supports you throughout the challenge." },
-      { title: "Get ready", text: "Before day 1, two short videos: getting to know each other, and tips for sitting comfortably in meditation." },
+      { title: "Get ready", text: "Before day 1, two short videos: a\u00a0welcome from me, and tips for sitting comfortably in meditation." },
       { title: "Get the day's link", text: "Each morning I post a link to that day's practice in the group." },
       { title: "Practise", text: "A short video, a guided meditation, and small tips to carry into the rest of your day." },
     ],
@@ -51,7 +51,7 @@ export const en: ChallengeContent = {
     failed: "Something went wrong and your sign-up wasn't sent. Please try again in a moment, or if it still doesn't work, write to me at itamar@itamareden.love.",
     steps: [
       { title: "Sign up", text: "Leave your email, and the welcome email arrives right away." },
-      { title: "Get ready", text: "Before day 1, two short videos: getting to know each other, and tips for sitting comfortably in meditation." },
+      { title: "Get ready", text: "Before day 1, two short videos: a\u00a0welcome from me, and tips for sitting comfortably in meditation." },
       { title: "Get the day's link", text: "Each morning for five days, a link to that day's practice arrives in your inbox." },
       { title: "Practise", text: "A short video, a guided meditation, and small tips to carry into the rest of your day." },
     ],
@@ -114,15 +114,15 @@ export const en: ChallengeContent = {
       },
       {
         myth: "I'm not a meditation person",
-        truth: "You don't need to be a monk, or a naturally calm person, to meditate. Restless, curious or sceptical, there's a meditation out there for you. It can even be moving or dancing. Try a few, and you'll discover what works for you.",
+        truth: "You don't need to be a monk, or a naturally calm person, to meditate. Even if you're restless, curious or sceptical, you can find the meditation that suits you. Meditation can also be done in movement or through dance. As you try things out, you'll discover what works for you.",
       },
       {
         myth: "I don't have time to meditate",
-        truth: "You can start with a few minutes a day. There's no need to wait for a particularly free moment; you can pick a small moment in the morning or evening and dedicate it to yourself. Over time, that moment can become something you look forward to.",
+        truth: "You can start with a few minutes a day. You don't need to wait for the perfect moment. Just pick a small one, in the morning or evening, and make it yours. Over time, that moment can become something you look forward to.",
       },
       {
         myth: "If I didn't feel anything, I failed",
-        truth: "In meditation there's no such thing as success or failure. Sometimes there's quiet or a special feeling, and sometimes it seems as if not much happened. There's no particular experience you need to reach. Over time, this attitude can help us meet life with more acceptance and ease.",
+        truth: "In meditation there's no such thing as success or failure. Sometimes there's quiet or a special feeling, and sometimes it seems as if not much happened. There's no particular experience you need to reach. Over time, this new attitude can help us meet life with more acceptance and ease.",
       },
       {
         myth: "Meditation is too spiritual for me",
@@ -130,7 +130,7 @@ export const en: ChallengeContent = {
       },
       {
         myth: "You have to sit in a certain posture",
-        truth: "Comfort comes first. You can sit on a cushion, a chair, or even meditate in movement.",
+        truth: "Comfort comes first. You can lie down, sit on a cushion or a chair, or even meditate in movement.",
       },
     ],
   },
