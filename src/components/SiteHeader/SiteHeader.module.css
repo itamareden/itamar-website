@@ -243,3 +243,16 @@ body:has([data-hero]) .header[data-instant] {
   margin-inline-end: 0.25em;
   font-size: 0.9em;
 }
+
+/* English labels are longer: on smaller laptops they sit closer together,
+   without the note, so the menu stays on one line. */
+@media (min-width: 60rem) and (max-width: 78rem) {
+  .navList:lang(en) {
+    gap: var(--space-2) 0.9rem;
+    font-size: 0.9em;
+  }
+
+  .navNote:lang(en) {
+    display: none;
+  }
+}

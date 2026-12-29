@@ -19,8 +19,8 @@ export const en = {
     events: "Events",
     courses: "Courses",
     practices: "Meditations",
-    challengeNote: "Free",
-    challenge: "", // hidden in the nav until the English challenge is ready ("5-Day Challenge")
+    challenge: "5-Day Challenge",
+    challengeNote: "Free", // small gold note beside the challenge link
     contact: "Contact",
   },
   // Mobile menu button (read by screen readers; the button itself shows an icon).
