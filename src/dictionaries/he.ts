@@ -19,6 +19,7 @@ export const he: Dictionary = {
     courses: "קורסים",
     practices: "מדיטציות",
     challenge: "אתגר 5 ימים",
+    challengeNote: "חינמי", // small gold note under the challenge link
     contact: "צרו קשר",
   },
   menu: {

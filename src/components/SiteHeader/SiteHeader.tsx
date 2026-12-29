@@ -10,10 +10,12 @@ import styles from "./SiteHeader.module.css";
 
 // Order of the links in the nav. Labels come from the dictionary,
 // so each entry is a key of dict.nav plus the path it links to.
-const navItems: { key: keyof Dictionary["nav"]; path: string }[] = [
+// `note` is an optional small label shown with the link (e.g. "free").
+const navItems: { key: keyof Dictionary["nav"]; path: string; note?: keyof Dictionary["nav"] }[] = [
   { key: "about", path: "/about" },
   { key: "sessions", path: "/sessions" },
   { key: "events", path: "/events" },
+  { key: "challenge", path: "/challenge", note: "challengeNote" },
   { key: "courses", path: "/courses" },
   { key: "practices", path: "/meditations" },
   { key: "contact", path: "/contact" },
@@ -26,7 +28,11 @@ export async function SiteHeader() {
   // Ready-made links, used by both the desktop nav and the mobile menu.
   // An empty label hides its link (e.g. Events in English for now).
   const links = navItems
-    .map(({ key, path }) => ({ href: `/${locale}${path}`, label: dict.nav[key] }))
+    .map(({ key, path, note }) => ({
+      href: `/${locale}${path}`,
+      label: dict.nav[key],
+      note: note ? dict.nav[note] : undefined,
+    }))
     .filter((link) => link.label);
 
   return (

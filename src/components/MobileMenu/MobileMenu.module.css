@@ -132,3 +132,20 @@
     animation: none;
   }
 }
+
+/* A small note after a link (e.g. "free" by the challenge): a gold
+   sparkle and word, as in the desktop nav. */
+.note {
+  display: inline-block; /* keeps the current-page underline under the link text only */
+  margin-inline-start: 0.4em;
+  font-family: var(--font-body);
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #9a6a14;
+}
+
+.note::before {
+  content: "✦";
+  margin-inline-end: 0.25em;
+  font-size: 0.9em;
+}

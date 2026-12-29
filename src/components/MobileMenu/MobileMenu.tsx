@@ -7,7 +7,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher
 import styles from "./MobileMenu.module.css";
 
 type MobileMenuProps = {
-  items: { href: string; label: string }[];
+  items: { href: string; label: string; note?: string }[];
   openLabel: string;
   closeLabel: string;
 };
@@ -75,7 +75,7 @@ export function MobileMenu({ items, openLabel, closeLabel }: MobileMenuProps) {
           <div id={panelId} className={styles.panel}>
             <nav>
               <ul className={styles.list}>
-                {items.map(({ href, label }) => (
+                {items.map(({ href, label, note }) => (
                   <li key={href}>
                     <Link
                       href={href}
@@ -84,6 +84,7 @@ export function MobileMenu({ items, openLabel, closeLabel }: MobileMenuProps) {
                       onClick={() => setOpen(false)}
                     >
                       {label}
+                      {note && <span className={styles.note}>{note}</span>}
                     </Link>
                   </li>
                 ))}
