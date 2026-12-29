@@ -9,17 +9,18 @@ import styles from "./SiteHeader.module.css";
  * so the link to the page you're on (or a page inside it, like an event
  * under /events) gets aria-current and its underline.
  */
-export function NavList({ links }: { links: { href: string; label: string }[] }) {
+export function NavList({ links }: { links: { href: string; label: string; note?: string }[] }) {
   const pathname = usePathname();
 
   return (
     <ul className={styles.navList}>
-      {links.map(({ href, label }) => {
+      {links.map(({ href, label, note }) => {
         const current = pathname === href || pathname.startsWith(`${href}/`);
         return (
           <li key={href}>
             <Link href={href} className={styles.navLink} aria-current={current ? "page" : undefined}>
               {label}
+              {note && <span className={styles.navNote}>{note}</span>}
             </Link>
           </li>
         );
