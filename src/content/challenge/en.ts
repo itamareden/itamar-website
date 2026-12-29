@@ -162,7 +162,7 @@ export const en: ChallengeContent = {
     videoHeading: "Before we begin",
     closingVideoHeading: "Before you go",
     meditationHeading: "Today's meditation",
-    forTheDayHeading: "Take it with you into your day",
+    forTheDayHeading: "Bring it into your day",
     untilTomorrow: "See you tomorrow",
     nextNote: "Tomorrow's practice will arrive in the morning.",
     player: {
@@ -216,16 +216,16 @@ export const en: ChallengeContent = {
     "day-1-breath": {
       title: "Breath",
       text: [
-        "We begin our journey with the breath, something so basic to our lives that we hardly ever stop to notice it.",
-        "Today we'll use the breath as an anchor, a way to come back to this moment and be a little more present with what's happening inside us. And perhaps we'll discover that even something as simple and familiar as the breath can open a door to a different experience.",
-        "Before we begin, watch the short introduction video, then find yourself a quiet place and a position that feels comfortable. You're welcome to use headphones if you like.",
-        "And when you're ready, simply give yourself a few minutes to be with your breath, with curiosity and without expectations, and see what happens when we just pause for a moment and listen.",
+        "Our journey begins with the breath. It's been with us since the day we were born, and yet we hardly ever notice it.",
+        "Today the breath will be our anchor: a way to come back to this moment and feel what's happening inside us. Something this simple and familiar can open the door to a whole new experience.",
+        "Before we begin, you're welcome to watch the short video below, and then find a quiet place where you feel comfortable. If you have headphones, they're a lovely addition.",
+        "When you're ready, take a few minutes for yourself, just you and your breath, and see what happens.",
       ],
-      video: { title: "The breath as an anchor to this moment", playbackId: STAND_IN_VIDEO },
+      video: { title: "The breath as your anchor", playbackId: "KQfBDgNHrUeGSFUlw01TSWj2jko5lEkyrXO5yO9Iy02Ho" },
       meditation: { title: "Breath meditation", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%201%20-%20Breath%20Meditation%20E.mp3" },
       forTheDay: [
-        "Pause once or twice during the day, take three slow breaths, and notice how it feels.",
-        "Notice your breath in small moments throughout the day: before a meal, while scrolling on your phone or waiting in a queue. Does it change from one time to the next? How does it feel in different moments?",
+        "At some point today, stop and take three slow breaths. Notice how it feels.",
+        "Check in with your breath in different moments throughout the day: before a meal, while you're scrolling on your phone, or waiting in a queue. Does it change from one moment to the next? How does it feel each time?",
       ],
     },
     "day-2-body-sensations": {
