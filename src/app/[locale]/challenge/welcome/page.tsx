@@ -29,7 +29,7 @@ export default async function WelcomePage() {
     <article className={styles.page}>
       <header className={styles.top}>
         <p className={styles.kicker}>{c.practice.kicker}</p>
-        <h1 className={styles.title}>
+        <h1 className={`${styles.title} ${styles.titlePlain}`}>
           <Heading heading={c.welcome.heading} />
         </h1>
         <div className={styles.intro}>

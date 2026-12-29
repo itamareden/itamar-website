@@ -40,6 +40,12 @@
   color: var(--color-accent);
 }
 
+/* Heavier and a touch larger, so the light clay stays visible in capitals. */
+.kicker:lang(en) {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
 .kicker:lang(he) {
   font-size: 1.05rem;
   letter-spacing: 0.02em;
@@ -54,6 +60,19 @@
 /* The whole title in one colour, as on the rest of the site. */
 .title em {
   color: inherit;
+}
+
+/* The welcome greeting is one short sentence: no italic part in English. */
+.titlePlain em {
+  font-style: normal;
+}
+
+/* ...and on one line where the column is wide enough (phones wrap it). */
+@media (width > 50rem) {
+  .titlePlain:lang(en) {
+    font-size: 3.2rem;
+    white-space: nowrap;
+  }
 }
 
 /* Body text under a heading: one paragraph (.text) or a day's intro of

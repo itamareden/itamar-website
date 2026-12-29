@@ -160,11 +160,11 @@ export const en: ChallengeContent = {
     dayNotDone: "not completed yet",
     dayComplete: "Day complete. Well done.",
     videoHeading: "Before we begin",
-    closingVideoHeading: "Before we part",
+    closingVideoHeading: "Before you go",
     meditationHeading: "Today's meditation",
-    forTheDayHeading: "Take the experience with you into your day",
-    untilTomorrow: "Until tomorrow",
-    nextNote: "Tomorrow's practice will be sent to you in the morning.",
+    forTheDayHeading: "Take it with you into your day",
+    untilTomorrow: "See you tomorrow",
+    nextNote: "Tomorrow's practice will arrive in the morning.",
     player: {
       play: "Play",
       pause: "Pause",
@@ -177,14 +177,14 @@ export const en: ChallengeContent = {
     heading: { title: "Welcome,", emphasis: "I'm glad you're here." },
     text: [
       "Hi, and welcome to the meditation challenge!",
-      "I'm so happy you're here, and that you've chosen to give yourself the time and space for this journey. Sometimes a few minutes a day can open up new possibilities and bring real change into our lives.",
-      "Before we begin, take a moment to sit back and watch the two videos below. In the first we'll get to know each other a little, and in the second we'll talk about a few things that will help you approach your meditation practice.",
-      "Below the videos you'll also find a few small suggestions to help you prepare for the challenge.",
-      "It's so good to have you here. Let's begin",
+      "I'm so happy you decided to join me. A few minutes a day may sound small, but they can open up something new in you, and bring real change into your life.",
+      "Before we start, make yourself a cup of tea, get comfortable, and watch these two short videos. In the first I'll tell you a little about myself, and in the second I'll share some tips to help you ease into meditation.",
+      "Right below them, you'll find a few little things that will help you get ready.",
+      "I'm excited to share this journey with you. Let's begin!",
     ],
     videos: [
-      { heading: "Introduction", title: "Nice to meet you", playbackId: STAND_IN_VIDEO },
-      { heading: "How to meditate", title: "Tips for sitting comfortably in meditation", playbackId: STAND_IN_VIDEO },
+      { heading: "Welcome", title: "Nice to meet you", playbackId: "nSxM2fzd797hgaiqRWSlbfdlTutfmbOCu5YRxFoZe02I" },
+      { heading: "A few useful tips", title: "How to sit comfortably in meditation", playbackId: "m802i029PhRCInSRQpWrF902A6z3Hp2e02YGa2WFmJd9lu4" },
     ],
     prepare: {
       heading: "How to prepare for the journey",
@@ -192,25 +192,25 @@ export const en: ChallengeContent = {
         {
           title: "Find your space",
           text: [
-            "Look for a quiet, pleasant place where you can take a few minutes for yourself. If you can, practise in the same place throughout the challenge. Over time it can become a familiar spot that invites you to pause and reconnect with yourself.",
+            "Look for a quiet, pleasant place where you can take a few minutes for yourself. If you can, come back to the same spot each day. Over time, just sitting down there will remind you to pause.",
           ],
         },
         {
           title: "Make yourself comfortable",
           text: [
-            "You can sit on a cushion, a mat or a chair. Find a position that feels comfortable and that you can stay in for a few minutes without effort. No special posture is needed, just a place where you can feel at ease.",
+            "Sit on a cushion, a mat or a chair, whatever feels good. You don't need a special posture, just a position you can stay in for a few minutes with ease.",
           ],
         },
         {
-          title: "Take a moment to set an intention",
+          title: "Set an intention",
           text: [
-            "Before setting out, you might pause and ask yourself: what would I like to meet or discover on this journey? Perhaps there's something you'd like to bring into your life, or simply a wish to give yourself a little more time.",
-            "**An intention has power.** It can remind us why we chose to set out, and help us return to it even on busy days. If you like, light a candle or some incense, sit with your intention for a few moments, and even write it down.",
+            "Before you set out, ask yourself: what would I like to discover on this journey? Maybe there's something you'd like to bring into your life, or maybe you simply want a little more time for yourself.",
+            "**An intention has power.** It reminds us why we started, and helps us come back to it on busy days. If you like, light a candle or some incense, sit with your intention for a few moments, or write it down.",
           ],
         },
       ],
     },
-    nextNote: "Your first day's practice will be sent to you in the morning.",
+    nextNote: "Your first practice will arrive in the morning.",
   },
   days: {
     "day-1-breath": {
@@ -222,7 +222,7 @@ export const en: ChallengeContent = {
         "And when you're ready, simply give yourself a few minutes to be with your breath, with curiosity and without expectations, and see what happens when we just pause for a moment and listen.",
       ],
       video: { title: "The breath as an anchor to this moment", playbackId: STAND_IN_VIDEO },
-      meditation: { title: "Breath meditation", src: STAND_IN_AUDIO },
+      meditation: { title: "Breath meditation", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%201%20-%20Breath%20Meditation%20E.mp3" },
       forTheDay: [
         "Pause once or twice during the day, take three slow breaths, and notice how it feels.",
         "Notice your breath in small moments throughout the day: before a meal, while scrolling on your phone or waiting in a queue. Does it change from one time to the next? How does it feel in different moments?",
@@ -237,7 +237,7 @@ export const en: ChallengeContent = {
         "And when you're ready, give yourself a few minutes to turn your attention inward and listen to the sensations in your body. Put your expectations aside and come and enjoy.",
       ],
       video: { title: "The body as an inner compass", playbackId: STAND_IN_VIDEO },
-      meditation: { title: "Meditation: Body sensations", src: STAND_IN_AUDIO },
+      meditation: { title: "Meditation: Body sensations", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%202%20-%20Body%20Meditation%20E.mp3" },
       forTheDay: [
         "Pause a few times during the day and turn your attention to your body. What are you feeling right now? Which sensations can you notice?",
         "While scrolling on your phone, watching TV or just before a meal, stop for a moment and notice your body. Are there sensations you hadn't noticed before?",
@@ -254,7 +254,7 @@ export const en: ChallengeContent = {
         "And when you're ready, give yourself a few minutes to watch your thoughts, without trying to control them or change anything. **Just like sitting in a cinema, come with curiosity to see what film your mind is making for you today, and let it entertain you.**",
       ],
       video: { title: "Meeting your thoughts with curiosity", playbackId: STAND_IN_VIDEO },
-      meditation: { title: "Meditation: Observing thoughts", src: STAND_IN_AUDIO },
+      meditation: { title: "Meditation: Observing thoughts", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%203%20-%20Thoughts%20Meditation%20E.mp3" },
       forTheDay: [
         "Pause once or twice during the day and simply watch the thoughts that come up. Without trying to change them or follow them, just notice what's going through your mind for a few moments.",
         "If you notice a challenging thought, try pausing for a moment, taking a breath, feeling your body and simply allowing the thought to be there, without resisting it. How does it feel when you don't try to push it away?",
