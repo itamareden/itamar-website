@@ -231,17 +231,17 @@ export const en: ChallengeContent = {
     "day-2-body-sensations": {
       title: "Body sensations",
       text: [
-        "Our journey continues. Yesterday our anchor was the breath, and today we'll explore another one: the body.",
-        "Our body is so much more than we usually think. It can be our compass, help us listen to what's happening inside us, and open a door to knowing ourselves more deeply and living with more freedom.",
-        "Before we begin, watch the short introduction video, then find yourself a quiet place and a position that feels comfortable. You're welcome to use headphones if you like.",
-        "And when you're ready, give yourself a few minutes to turn your attention inward and listen to the sensations in your body. Put your expectations aside and come and enjoy.",
+        "Yesterday our anchor was the breath. Today we explore another one: the body.",
+        "Your body is so much more than something that carries you through the day. It can be your compass, always there to show you what you feel and what you need. It speaks to you through sensations: a tightness in the chest, a warmth in the belly, a breath that suddenly deepens. The more you listen, the more deeply you get to know yourself, and the more freedom you find in the way you live.",
+        "Before we begin, you're welcome to watch the short video below, and then find a quiet place where you feel comfortable. If you have headphones, they're a lovely addition.",
+        "When you're ready, take a few minutes to turn your attention inward and feel what's there. Leave your expectations at the door, stay curious and enjoy.",
       ],
-      video: { title: "The body as an inner compass", playbackId: STAND_IN_VIDEO },
-      meditation: { title: "Meditation: Body sensations", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%202%20-%20Body%20Meditation%20E.mp3" },
+      video: { title: "The body as your inner compass", playbackId: "ymYfbm02OFu7ut4XVsmdtlUXXN01yW602KD02HGRvEypbD4" },
+      meditation: { title: "Body sensations meditation", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%202%20-%20Body%20Meditation%20E.mp3" },
       forTheDay: [
-        "Pause a few times during the day and turn your attention to your body. What are you feeling right now? Which sensations can you notice?",
-        "While scrolling on your phone, watching TV or just before a meal, stop for a moment and notice your body. Are there sensations you hadn't noticed before?",
-        "Take a moment during the day to thank your body for everything it allows you to do. You can actually talk to it and say thank you, or simply pause for a moment and feel grateful.",
+        "A few times today, stop and check in with your body. What do you feel right now? Which sensations can you notice?",
+        "While you're scrolling, watching TV or about to eat, pause for a moment and feel your body. Is there anything there you hadn't noticed before?",
+        "Take a moment to thank your body for everything it does for you. You can say it out loud, or simply pause and feel grateful.",
       ],
     },
     "day-3-observing-thoughts": {
