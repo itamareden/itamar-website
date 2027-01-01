@@ -8,6 +8,7 @@ import { Emphasis } from "@/components/Emphasis/Emphasis";
 import { Flourish } from "../_components/Flourish";
 import { SocialLinks } from "@/components/SocialLinks/SocialLinks";
 import { Heading } from "../_components/Heading";
+import { PageBanner } from "../_components/PageBanner";
 import { ShareForm } from "../_components/ShareForm";
 import { VideoPlayer } from "../_components/VideoPlayer";
 import styles from "../practice.module.css";
@@ -29,49 +30,52 @@ export default async function ClosingPage() {
   const total = challengeDays.length;
 
   return (
-    <article className={styles.page}>
-      <header className={styles.top}>
-        <p className={styles.kicker}>{c.practice.kicker}</p>
-        <DayProgress
-          day={0}
-          total={total}
-          label={c.finale.progressLabel}
-          barLabel={c.practice.progressLabel}
-          completeLabel={c.practice.dayComplete}
-          dayNames={challengeDays.map((d) => `${c.practice.day} ${d.number}`)}
-          doneLabel={c.practice.dayDone}
-          notDoneLabel={c.practice.dayNotDone}
+    <>
+      <PageBanner />
+      <article className={styles.page}>
+        <header className={styles.top}>
+          <p className={styles.kicker}>{c.practice.kicker}</p>
+          <DayProgress
+            day={0}
+            total={total}
+            label={c.finale.progressLabel}
+            barLabel={c.practice.progressLabel}
+            completeLabel={c.practice.dayComplete}
+            dayNames={challengeDays.map((d) => `${c.practice.day} ${d.number}`)}
+            doneLabel={c.practice.dayDone}
+            notDoneLabel={c.practice.dayNotDone}
+          />
+          <h1 className={styles.title}>
+            <Heading heading={c.finale.heading} />
+          </h1>
+          <div className={styles.intro}>
+            {c.finale.text.map((paragraph) => (
+              <p key={paragraph}>
+                <Emphasis text={paragraph} />
+              </p>
+            ))}
+          </div>
+          <Flourish />
+        </header>
+
+        <section className={styles.block}>
+          <h2 className={styles.blockTitle}>{c.practice.closingVideoHeading}</h2>
+          <VideoPlayer {...c.finale.video} labels={c.practice.player} />
+        </section>
+
+        <ContinueBand
+          text={c.finale.continue}
+          primaryHref={`/${locale}/sessions`}
+          secondaryHref={`/${locale}/meditations`}
         />
-        <h1 className={styles.title}>
-          <Heading heading={c.finale.heading} />
-        </h1>
-        <div className={styles.intro}>
-          {c.finale.text.map((paragraph) => (
-            <p key={paragraph}>
-              <Emphasis text={paragraph} />
-            </p>
-          ))}
-        </div>
-        <Flourish />
-      </header>
 
-      <section className={styles.block}>
-        <h2 className={styles.blockTitle}>{c.practice.closingVideoHeading}</h2>
-        <VideoPlayer {...c.finale.video} labels={c.practice.player} />
-      </section>
+        <ShareForm text={c.finale.share} days={challengeDays.map((d) => c.days[d.slug].title)} />
 
-      <ContinueBand
-        text={c.finale.continue}
-        primaryHref={`/${locale}/sessions`}
-        secondaryHref={`/${locale}/meditations`}
-      />
-
-      <ShareForm text={c.finale.share} days={challengeDays.map((d) => c.days[d.slug].title)} />
-
-      <section className={`${styles.block} ${styles.social}`}>
-        <h2 className={styles.blockTitle}>{c.finale.socialHeading}</h2>
-        <SocialLinks variant="bare" />
-      </section>
-    </article>
+        <section className={`${styles.block} ${styles.social}`}>
+          <h2 className={styles.blockTitle}>{c.finale.socialHeading}</h2>
+          <SocialLinks variant="bare" />
+        </section>
+      </article>
+    </>
   );
 }

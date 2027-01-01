@@ -176,7 +176,7 @@ export const en: ChallengeContent = {
   welcome: {
     heading: { title: "Welcome,", emphasis: "I'm glad you're here." },
     text: [
-      "Hi, and welcome to the meditation challenge!",
+      "**Hi, and welcome to the meditation challenge!**",
       "I'm so happy you decided to join me. A few minutes a day may sound small, but they can open up something new in you, and bring real change into your life.",
       "Before we start, make yourself a cup of tea, get comfortable, and watch these two short videos. In the first I'll tell you a little about myself, and in the second I'll share some tips to help you ease into meditation.",
       "Right below them, you'll find a few little things that will help you get ready.",
@@ -270,7 +270,7 @@ export const en: ChallengeContent = {
         "Before we begin, watch the short introduction video. You're welcome to use headphones if you like.",
         "I invite you to come open to whatever wants to arise. And most importantly, come and enjoy!",
       ],
-      video: { title: "Staying connected, even in movement", playbackId: STAND_IN_VIDEO },
+      video: { title: "Staying connected, even in movement", playbackId: "EgmpQ8xetHdNuQvYfhkyVDxcmOAQBQaEgP9BXM9LmK8" },
       meditation: { title: "Movement meditation", src: STAND_IN_AUDIO },
       forTheDay: [
         "If you feel stuck, stressed, uncomfortable or any other unpleasant sensation during the day, try pausing for a moment and shaking your body for a minute. If you feel like it, you can make some sound too. Notice how you feel before and after.",

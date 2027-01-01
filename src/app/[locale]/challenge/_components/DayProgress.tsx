@@ -39,7 +39,9 @@ export function DayProgress({
     <div className={styles.progress}>
       <div className={styles.progressRow}>
         <span>{label}</span>
-        <span className={styles.progressPercent}>{percent}%</span>
+        <span className={styles.progressPercent} data-zero={percent === 0}>
+          {percent}%
+        </span>
       </div>
       <div
         className={styles.segments}

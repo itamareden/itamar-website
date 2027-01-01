@@ -27,6 +27,90 @@
   margin-inline: auto;
 }
 
+/* The photo strip under the header (PageBanner, English pages). It moves
+   up over the space <main> keeps at its top, so it touches the header. */
+.banner {
+  position: relative;
+  overflow: hidden;
+  block-size: clamp(7.5rem, 15.6vw, 14.5rem);
+  margin-block-start: calc(-1 * var(--space-12));
+}
+
+.bannerImage {
+  object-fit: cover;
+}
+
+.bannerWelcome {
+  block-size: clamp(10rem, 32vw, 38rem);
+}
+
+.bannerWelcome .bannerImage {
+  object-position: 50% 25.5%; /* from the sun down to her hands */
+}
+
+/* The welcome photo with the title: on the photo where there is room for
+   both, below it on narrow screens. */
+.opening {
+  position: relative;
+}
+
+.openingText {
+  display: grid;
+  gap: var(--space-4);
+  padding-inline: var(--gutter);
+  margin-block-start: var(--space-12);
+}
+
+/* The greeting under the photo: as dark as a title. */
+.opening + .page .intro strong {
+  color: var(--color-text);
+}
+
+@media (width <= 60rem) {
+  .opening + .page {
+    margin-block-start: var(--space-4);
+  }
+}
+
+@media (width > 60rem) {
+  /* A soft shade behind the letters. */
+  .bannerWelcome::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 60% 95% at 22% 62%,
+      rgb(14 9 7 / 0.72),
+      rgb(14 9 7 / 0.4) 50%,
+      transparent
+    );
+  }
+
+  /* In the calm area beside her, just above her hand. */
+  .openingText {
+    position: absolute;
+    inset-block-end: clamp(4rem, 7.6vw, 9.5rem);
+    inset-inline-start: 0;
+    padding-inline-start: 8vw;
+    margin: 0;
+  }
+
+  .opening .openingText .kicker {
+    color: #ffc98a; /* glowing sunrise gold, like the light around her */
+    font-size: clamp(1.05rem, 1.45vw, 1.75rem);
+  }
+
+  .opening .openingText .title {
+    color: #f4e8d9; /* warm cream */
+    font-size: clamp(2.6rem, 4.5vw, 5.75rem);
+    line-height: 1.15;
+  }
+
+  .openingText .title em {
+    display: block;
+  }
+}
+
 .top {
   display: grid;
   gap: var(--space-4);
@@ -42,6 +126,7 @@
 
 /* Heavier and a touch larger, so the light clay stays visible in capitals. */
 .kicker:lang(en) {
+  color: #a8522c; /* deeper clay, easier to read on the cream */
   font-size: 0.95rem;
   font-weight: 800;
 }
@@ -55,6 +140,11 @@
   font-size: clamp(2.4rem, 6vw, 3.6rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
+}
+
+/* Playfair sets tight at this size: a little air between the letters. */
+.title:lang(en) {
+  letter-spacing: 0.02em;
 }
 
 /* The whole title in one colour, as on the rest of the site. */
@@ -330,6 +420,26 @@
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
   color: var(--color-accent);
+}
+
+/* English: slightly darker bar colours, more room before the title, and no
+   "0%" before the first completed day. */
+.progress:lang(en) {
+  --color-accent: #dc8858; /* finished days, today's outline and number */
+  --color-border: #ccbaab; /* days still to come */
+  margin-block-end: var(--space-12);
+}
+
+.segments:lang(en) {
+  padding-block-end: 1.35rem; /* room for the larger numbers */
+}
+
+.segmentNumber:lang(en) {
+  font-size: 0.875rem; /* 14px */
+}
+
+.progressPercent[data-zero="true"]:lang(en) {
+  display: none;
 }
 
 /* ---------- video ---------- */
