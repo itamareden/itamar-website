@@ -84,7 +84,8 @@ export function MobileMenu({ items, openLabel, closeLabel }: MobileMenuProps) {
                       onClick={() => setOpen(false)}
                     >
                       {label}
-                      {note && <span className={styles.note}>{note}</span>}
+                      {/* Hidden on the pages inside (e.g. a challenge day): they've already joined. */}
+                      {note && !pathname.startsWith(`${href}/`) && <span className={styles.note}>{note}</span>}
                     </Link>
                   </li>
                 ))}

@@ -184,7 +184,7 @@ export const en: ChallengeContent = {
     ],
     videos: [
       { heading: "Welcome", title: "Nice to meet you", playbackId: "nSxM2fzd797hgaiqRWSlbfdlTutfmbOCu5YRxFoZe02I" },
-      { heading: "A few useful tips", title: "How to sit comfortably in meditation", playbackId: "m802i029PhRCInSRQpWrF902A6z3Hp2e02YGa2WFmJd9lu4" },
+      { heading: "A few useful tips", title: "How to sit comfortably in meditation", playbackId: "00CC3iZM8M2VlGbj01xh5QHSjMkrxOoSJyHpHFs7Ypkro" },
     ],
     prepare: {
       heading: "How to prepare for the journey",
@@ -221,7 +221,7 @@ export const en: ChallengeContent = {
         "Before we begin, you're welcome to watch the short video below, and then find a quiet place where you feel comfortable. If you have headphones, they're a lovely addition.",
         "When you're ready, take a few minutes for yourself, just you and your breath, and see what happens.",
       ],
-      video: { title: "The breath as your anchor", playbackId: "KQfBDgNHrUeGSFUlw01TSWj2jko5lEkyrXO5yO9Iy02Ho" },
+      video: { title: "The breath as your anchor", playbackId: "Uot8WvbDzqhKP00K7HsPpYI1jlpflwYagN9XF01zV28JI" },
       meditation: { title: "Breath meditation", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%201%20-%20Breath%20Meditation%20E.mp3" },
       forTheDay: [
         "At some point today, stop and take three slow breaths. Notice how it feels.",
@@ -236,7 +236,7 @@ export const en: ChallengeContent = {
         "Before we begin, you're welcome to watch the short video below, and then find a quiet place where you feel comfortable. If you have headphones, they're a lovely addition.",
         "When you're ready, take a few minutes to turn your attention inward and feel what's there. Leave your expectations at the door, stay curious and enjoy.",
       ],
-      video: { title: "The body as your inner compass", playbackId: "ymYfbm02OFu7ut4XVsmdtlUXXN01yW602KD02HGRvEypbD4" },
+      video: { title: "The body as your inner compass", playbackId: "vMFXBsxTjeE3IxSQmADg9qoOPeiF02FFMpGUn02QNI00Dk" },
       meditation: { title: "Body sensations meditation", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%202%20-%20Body%20Meditation%20E.mp3" },
       forTheDay: [
         "A few times today, stop and check in with your body. What do you feel right now? Which sensations can you notice?",
@@ -247,18 +247,18 @@ export const en: ChallengeContent = {
     "day-3-observing-thoughts": {
       title: "Observing thoughts",
       text: [
-        "We've already reached day three of our journey, and today we'll explore another part of our inner world: our thoughts.",
-        "We all know those moments when our thoughts sweep us away, into stories about the past, plans for the future or all sorts of other places, and sometimes we don't even notice it's happening.",
-        "Today we'll try to meet our thoughts a little differently. Instead of being carried away by them or trying to change them, we'll simply watch them with curiosity, without resistance. Like a guest who comes to visit, we can let a thought arrive, stay as long as it likes, and continue on its way.",
-        "Before we begin, watch the short introduction video, then find yourself a quiet place and a position that feels comfortable. You're welcome to use headphones if you like.",
-        "And when you're ready, give yourself a few minutes to watch your thoughts, without trying to control them or change anything. **Just like sitting in a cinema, come with curiosity to see what film your mind is making for you today, and let it entertain you.**",
+        "We're already on day three of our journey, and today we explore another part of our inner world: our thoughts.",
+        "We all know what it's like to get swept away by them. One moment you're here, and the next you're deep in a story about the past or a plan for the future. Often we don't even notice it happening.",
+        "Today we'll meet our thoughts a little differently: with curiosity. Think of each one as a guest who's come to visit. Let it arrive, let it stay as long as it likes, and let it go on its way.",
+        "Before we begin, you're welcome to watch the short video below, and then find a quiet place where you feel comfortable. If you have headphones, they're a lovely addition.",
+        "When you're ready, take a few minutes to simply watch your thoughts. There's nothing to control and nothing to change. **Imagine you're at the cinema. Sit back, see what film your mind is showing today, and let it entertain you.**",
       ],
-      video: { title: "Meeting your thoughts with curiosity", playbackId: STAND_IN_VIDEO },
-      meditation: { title: "Meditation: Observing thoughts", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%203%20-%20Thoughts%20Meditation%20E.mp3" },
+      video: { title: "Meeting your thoughts with curiosity", playbackId: "SUGD9VTZrg8XNUt5FllVkEX1FVuxEJ54IaqIUsK7fBY" },
+      meditation: { title: "Observing thoughts meditation", src: "https://pub-cd5e8ba8d8ae441fbf5afc33f306d770.r2.dev/meditations/Day%203%20-%20Thoughts%20Meditation%20E.mp3" },
       forTheDay: [
-        "Pause once or twice during the day and simply watch the thoughts that come up. Without trying to change them or follow them, just notice what's going through your mind for a few moments.",
-        "If you notice a challenging thought, try pausing for a moment, taking a breath, feeling your body and simply allowing the thought to be there, without resisting it. How does it feel when you don't try to push it away?",
-        "From time to time, see if you can notice how your thoughts affect the way you feel. Does a certain thought bring up an emotion, or a sensation in your body? Simply notice the connection between them, without trying to change anything.",
+        "Once or twice today, stop and watch your thoughts for a few moments. You don't need to follow them or change them. Just notice what's passing through.",
+        "When a challenging thought shows up, pause, take a breath and feel your body. See if you can let the thought be there, without pushing it away. How does that feel?",
+        "From time to time, notice how your thoughts affect the way you feel. Does a certain thought bring up an emotion, or a sensation in your body? Just notice the connection.",
       ],
     },
     "day-4-movement-meditation": {

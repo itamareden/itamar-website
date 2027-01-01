@@ -20,7 +20,8 @@ export function NavList({ links }: { links: { href: string; label: string; note?
           <li key={href}>
             <Link href={href} className={styles.navLink} aria-current={current ? "page" : undefined}>
               {label}
-              {note && <span className={styles.navNote}>{note}</span>}
+              {/* Hidden on the pages inside (e.g. a challenge day): they've already joined. */}
+              {note && !pathname.startsWith(`${href}/`) && <span className={styles.navNote}>{note}</span>}
             </Link>
           </li>
         );
