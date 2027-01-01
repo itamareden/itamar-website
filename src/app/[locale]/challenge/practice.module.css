@@ -73,6 +73,10 @@
 }
 
 @media (width > 60rem) {
+  .opening + .page {
+    margin-block-start: calc(var(--space-12) + 1.125rem);
+  }
+
   /* A soft shade behind the letters. */
   .bannerWelcome::after {
     content: "";
