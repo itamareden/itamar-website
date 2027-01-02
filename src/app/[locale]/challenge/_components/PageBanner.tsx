@@ -1,26 +1,37 @@
+import type { CSSProperties } from "react";
 import { HeroImage } from "@/components/HeroImage/HeroImage";
 import { getLocale } from "@/i18n/get-locale";
 import styles from "../practice.module.css";
 
+// The strip of each day, by day number. A day without its own photo gets the mountains.
+// `position` is the part of the photo that stays in view (object-position).
+const MOUNTAINS = { src: "/images/challenge/misty-mountains.jpg", position: "50% 50%" };
+const DAY_PHOTOS: Record<number, typeof MOUNTAINS> = {
+  1: { src: "/images/challenge/forest-rays.jpg", position: "50% 62%" },
+  2: { src: "/images/challenge/golden-forest.jpg", position: "50% 46%" },
+  3: MOUNTAINS, // the clouds, like thoughts
+};
+
 /*
  * The photo under the header. The welcome page opens with a tall one of someone
- * meditating at sunrise; the day and closing pages get a slim strip of misty
- * mountains. English only for now: the Hebrew pages are live and keep their look.
+ * meditating at sunrise; the day and closing pages get a slim strip.
+ * English only for now: the Hebrew pages are live and keep their look.
+ * The photographers are listed in src/content/credits.ts.
  */
-export async function PageBanner({ welcome = false }: { welcome?: boolean }) {
+export async function PageBanner({ welcome = false, day }: { welcome?: boolean; day?: number }) {
   if ((await getLocale()) !== "en") return null;
+
+  const strip = (day && DAY_PHOTOS[day]) || MOUNTAINS;
 
   return (
     <div
       className={welcome ? `${styles.banner} ${styles.bannerWelcome}` : styles.banner}
+      // The welcome photo is placed in the CSS.
+      style={welcome ? undefined : ({ "--strip-position": strip.position } as CSSProperties)}
       data-full-bleed
     >
       <HeroImage
-        src={
-          welcome
-            ? "/images/challenge/sunrise-deck.jpg"
-            : "/images/challenge/misty-mountains.jpg"
-        }
+        src={welcome ? "/images/challenge/sunrise-deck.jpg" : strip.src}
         alt=""
         fill
         sizes="100vw"

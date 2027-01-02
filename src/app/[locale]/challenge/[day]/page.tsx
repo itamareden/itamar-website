@@ -52,7 +52,7 @@ export default async function DayPage(props: PageProps<"/[locale]/challenge/[day
 
   return (
     <>
-      <PageBanner />
+      <PageBanner day={entry.number} />
       <article className={styles.page}>
         <header className={styles.top}>
           <p className={styles.kicker}>{c.practice.kicker}</p>

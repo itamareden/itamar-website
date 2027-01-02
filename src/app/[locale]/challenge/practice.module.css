@@ -38,6 +38,7 @@
 
 .bannerImage {
   object-fit: cover;
+  object-position: var(--strip-position, 50% 50%); /* set per photo in PageBanner */
 }
 
 .bannerWelcome {
@@ -151,17 +152,13 @@
   letter-spacing: 0.02em;
 }
 
-/* The whole title in one colour, as on the rest of the site. */
+/* The whole title in one colour and one style: no italic part. */
 .title em {
   color: inherit;
-}
-
-/* The welcome greeting is one short sentence: no italic part in English. */
-.titlePlain em {
   font-style: normal;
 }
 
-/* ...and on one line where the column is wide enough (phones wrap it). */
+/* The welcome greeting stays on one line where the column is wide enough (phones wrap it). */
 @media (width > 50rem) {
   .titlePlain:lang(en) {
     font-size: 3.2rem;
