@@ -3,6 +3,7 @@
 import MuxPlayer from "@mux/mux-player-react/lazy";
 import Image from "next/image";
 import { useRef, useState, type ComponentRef } from "react";
+import imageLoader from "@/lib/image-loader";
 import { clearPosition, getPosition, savePosition } from "../_lib/resume";
 import styles from "../practice.module.css";
 import { SkipIcon } from "./SkipIcon";
@@ -11,6 +12,7 @@ type VideoPlayerProps = {
   playbackId: string;
   title: string;
   thumbnailTime?: number; // the second whose frame is the cover picture
+  cover?: string; // that frame saved on our site, which shows at once
   labels: { back: string; forward: string };
 };
 
@@ -23,10 +25,13 @@ const SKIP_SECONDS = 10;
  * The lazy version only loads the player's code when the video scrolls
  * near the screen, so a page with two videos still opens quickly.
  */
-export function VideoPlayer({ playbackId, title, thumbnailTime, labels }: VideoPlayerProps) {
+export function VideoPlayer({ playbackId, title, thumbnailTime, cover, labels }: VideoPlayerProps) {
   // The player element itself, to read and set its position.
   const playerRef = useRef<ComponentRef<typeof MuxPlayer>>(null);
   const positionKey = `video:${playbackId}`;
+  // One size for both the picture under the player and the player's own
+  // cover, so it is downloaded once.
+  const poster = cover && imageLoader({ src: cover, width: 1200 });
   // The title bar shows until the video first plays.
   const [started, setStarted] = useState(false);
   // Shown in the corner once the player knows it (e.g. "4:12").
@@ -40,10 +45,13 @@ export function VideoPlayer({ playbackId, title, thumbnailTime, labels }: VideoP
   return (
     <div className={styles.videoBlock}>
       <div className={styles.video}>
+        {/* Seen through the player until its code has loaded. */}
+        {poster && !started && <Image src={poster} alt="" fill unoptimized loading="eager" className={styles.videoCover} />}
         <MuxPlayer
           ref={playerRef}
           playbackId={playbackId}
           thumbnailTime={thumbnailTime}
+          poster={poster}
           streamType="on-demand"
           title={title}
           metadata={{ video_title: title }}
@@ -51,7 +59,12 @@ export function VideoPlayer({ playbackId, title, thumbnailTime, labels }: VideoP
           forwardSeekOffset={SKIP_SECONDS}
           backwardSeekOffset={SKIP_SECONDS}
           disableCookies /* anonymous viewing statistics, without cookies */
-          style={{ aspectRatio: "16 / 9", inlineSize: "100%" }}
+          style={{
+            position: "relative", // above the picture
+            aspectRatio: "16 / 9",
+            inlineSize: "100%",
+            ...(poster && !started && { "--media-background-color": "transparent" }),
+          }}
           // Continue where they stopped last time (unless it was the very start or end).
           onLoadedMetadata={() => {
             const player = playerRef.current;

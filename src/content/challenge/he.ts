@@ -249,11 +249,15 @@ export const he: ChallengeContent = {
         heading: "פתיחה",
         title: "נעים להכיר",
         playbackId: "jU02ElGb64oIl8XdY9YOg00EZ7MsOg7AYNlKshxgui3Mc",
+        thumbnailTime: 89.2, // 1:29
+        cover: "/images/challenge/covers/he-welcome.jpg",
       },
       {
         heading: "איך מודטים",
         title: "טיפים לישיבה נוחה במדיטציה",
         playbackId: "1IzatIQ8exQiFJ8pabhYec4Y71H9q01rUgzxCfxsgATU",
+        thumbnailTime: 6, // 0:06
+        cover: "/images/challenge/covers/he-how-to-meditate.jpg",
       },
     ],
     prepare: {
@@ -295,6 +299,8 @@ export const he: ChallengeContent = {
       video: {
         title: "הנשימה כעוגן לרגע הזה",
         playbackId: "dVJkKAGdccC00PP5fXaghjuffWoFzkkuey2H02q6dg81I",
+        thumbnailTime: 194, // 3:14
+        cover: "/images/challenge/covers/he-day-1.jpg",
       },
       meditation: {
         title: "מדיטציית נשימה",
@@ -317,6 +323,8 @@ export const he: ChallengeContent = {
       video: {
         title: "הגוף כמצפן פנימי",
         playbackId: "01hl02bTQBqRMgXTW5IAHQ00fMuePe02CDyLtnAmXNPHrW4",
+        thumbnailTime: 53.6, // 0:53
+        cover: "/images/challenge/covers/he-day-2.jpg",
       },
       meditation: {
         title: "מדיטציה: תחושות גוף",
@@ -341,6 +349,8 @@ export const he: ChallengeContent = {
       video: {
         title: "לפגוש את המחשבות בסקרנות",
         playbackId: "MERgEDAQlwnf6nTAl4f00zUJTOhcF800xhLCpEDIQyqog",
+        thumbnailTime: 274, // 4:34
+        cover: "/images/challenge/covers/he-day-3.jpg",
       },
       meditation: {
         title: "מדיטציה: התבוננות במחשבות",
@@ -365,6 +375,8 @@ export const he: ChallengeContent = {
       video: {
         title: "להישאר בחיבור, גם בתנועה",
         playbackId: "qc01m3PdqQPqvtbN775agYvU1yYqD400jc8eElNqLOruc",
+        thumbnailTime: 321.6, // 5:21
+        cover: "/images/challenge/covers/he-day-4.jpg",
       },
       meditation: {
         title: "מדיטציה בתנועה",
@@ -390,6 +402,8 @@ export const he: ChallengeContent = {
       video: {
         title: "לתת לדברים פשוט להיות",
         playbackId: "xeT3cyDt3UJVPATFYijw01WNmNvPE1Hrx4hOJQJZm3AA",
+        thumbnailTime: 10, // 0:10
+        cover: "/images/challenge/covers/he-day-5.jpg",
       },
       meditation: {
         title: "מדיטציה: להרפות",
@@ -439,6 +453,7 @@ export const he: ChallengeContent = {
       title: "להמשיך את התנועה",
       playbackId: "WqffablRmnedvWRIBWBuVtO8ex700H02EhryLa2QECrS4",
       thumbnailTime: 147, // 2:27
+      cover: "/images/challenge/covers/he-closing-words.jpg",
     },
     share: {
       heading: "רוצים לשתף אותי בחוויה שלכם?",

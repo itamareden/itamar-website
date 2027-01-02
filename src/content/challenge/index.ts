@@ -31,7 +31,10 @@ export const closingSlug = "closing-words";
 
 // thumbnailTime: the second of the video whose frame is its cover picture
 // (leave it out to let Mux choose).
-type Video = { title: string; playbackId: string; thumbnailTime?: number };
+// cover: that same frame saved on our site, so it shows at once (Mux can take
+// seconds to make it). When the video or the time changes, save it again from
+// https://image.mux.com/<playbackId>/thumbnail.jpg?width=1920&time=<thumbnailTime>
+type Video = { title: string; playbackId: string; thumbnailTime?: number; cover?: string };
 
 // One item of a ringed list: a plain line, or a short title with paragraphs below.
 export type ListItem = string | { title: string; text: string[] };

@@ -458,6 +458,15 @@
   aspect-ratio: 16 / 9;
 }
 
+.videoCover {
+  object-fit: cover;
+}
+
+/* Mux darkens the box while its code loads; keep the cover clear instead. */
+.video:has(.videoCover) [data-mux-player-react-lazy-placeholder-overlay] {
+  background: none;
+}
+
 /* Our ±10 s buttons, for players narrower than 470px (Mux shows its own above that). */
 .videoSkips {
   display: flex;

@@ -20,7 +20,7 @@ export function ClosingTeaser({ href, video, kicker, text, button }: ClosingTeas
     <Link href={href} className={styles.teaser}>
       <span className={styles.teaserStill}>
         <Image
-          src={`https://image.mux.com/${video.playbackId}/thumbnail.webp${video.thumbnailTime === undefined ? "" : `?time=${video.thumbnailTime}`}`}
+          src={video.cover ?? `https://image.mux.com/${video.playbackId}/thumbnail.webp${video.thumbnailTime === undefined ? "" : `?time=${video.thumbnailTime}`}`}
           alt=""
           fill
           sizes="(max-width: 46rem) 100vw, 46rem"
