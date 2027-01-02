@@ -233,7 +233,7 @@ export const en: ChallengeContent = {
       text: [
         "Yesterday our anchor was the breath. Today we explore another one: the body.",
         "Your body is so much more than something that carries you through the day. It can be your compass, always there to show you what you feel and what you need. It speaks to you through sensations: a tightness in the chest, a warmth in the belly, a breath that suddenly deepens. The more you listen, the more deeply you get to know yourself, and the more freedom you find in the way you live.",
-        "Before we begin, you're welcome to watch the short video below, and then find a quiet place where you feel comfortable. If you have headphones, they're a lovely addition.",
+        "Before we begin, you're welcome to watch the short video below, and then find a quiet place where you feel comfortable. Headphones can make the experience a little more intimate, so you're welcome to use them if you like.",
         "When you're ready, take a few minutes to turn your attention inward and feel what's there. Leave your expectations at the door, stay curious and enjoy.",
       ],
       video: { title: "The body as your inner compass", playbackId: "vMFXBsxTjeE3IxSQmADg9qoOPeiF02FFMpGUn02QNI00Dk" },
@@ -264,17 +264,17 @@ export const en: ChallengeContent = {
     "day-4-movement-meditation": {
       title: "Movement meditation",
       text: [
-        "We're already more than halfway through the journey, and it's a good time to pause and thank ourselves for keeping going, and for the time we're giving ourselves to look inward. Each day we meet another small part of our inner world, and today we'll open a door to one more way of exploring it.",
-        "For the past three days we've meditated sitting still, which of course has its benefits. Today we'll explore how we can stay connected to ourselves while moving. Sometimes it's after we've moved the body and made some sound that it becomes easier to sit quietly and listen inward.",
-        "We'll do most of today's meditation standing, so find a spacious spot where you can move freely.",
-        "Before we begin, watch the short introduction video. You're welcome to use headphones if you like.",
-        "I invite you to come open to whatever wants to arise. And most importantly, come and enjoy!",
+        "We're more than halfway there! Take a moment to thank yourself for showing up, and for the time you've given yourself. Every day we've met another small part of our inner world, and today we open one more door.",
+        "For the past three days we've meditated sitting still, and of course, that has its own beauty. Today we'll explore how we can also stay connected to ourselves while we're moving. Sometimes, after we've moved the body and made some sound, sitting quietly and listening inward can actually come more easily.",
+        "We'll be standing for most of today's meditation, so find a place with enough room to move freely.",
+        "Before we begin, you're welcome to watch the short video below. You're also welcome to use headphones, as they can enhance the experience.",
+        "This meditation can be really fun. Let yourself move and sound however you like, and just enjoy it!",
       ],
-      video: { title: "Staying connected, even in movement", playbackId: "EgmpQ8xetHdNuQvYfhkyVDxcmOAQBQaEgP9BXM9LmK8" },
+      video: { title: "Staying connected as you move", playbackId: "EgmpQ8xetHdNuQvYfhkyVDxcmOAQBQaEgP9BXM9LmK8" },
       meditation: { title: "Movement meditation", src: STAND_IN_AUDIO },
       forTheDay: [
-        "If you feel stuck, stressed, uncomfortable or any other unpleasant sensation during the day, try pausing for a moment and shaking your body for a minute. If you feel like it, you can make some sound too. Notice how you feel before and after.",
-        "Once or twice during the day, take a deep breath, and as you exhale simply let out a sound and gently shake your body a little. Notice how you feel before and after.",
+        "If you feel stuck, stressed or uncomfortable today, stop and shake your body for a minute. Make some sound too, if you feel like it. Notice how you feel before and after.",
+        "Once or twice today, take a deep breath in, and as you breathe out, let out a sound and gently shake your body. Notice how you feel before and after.",
       ],
     },
     "day-5-letting-go": {

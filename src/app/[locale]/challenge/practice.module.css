@@ -101,12 +101,12 @@
 
   .opening .openingText .kicker {
     color: #ffc98a; /* glowing sunrise gold, like the light around her */
-    font-size: clamp(1.05rem, 1.45vw, 1.75rem);
+    font-size: calc(clamp(1.05rem, 1.45vw, 1.75rem) - 3px);
   }
 
   .opening .openingText .title {
     color: #f4e8d9; /* warm cream */
-    font-size: clamp(2.6rem, 4.5vw, 5.75rem);
+    font-size: calc(clamp(2.6rem, 4.5vw, 5.75rem) - 3px);
     line-height: 1.15;
   }
 
