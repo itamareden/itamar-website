@@ -3,13 +3,16 @@ import { HeroImage } from "@/components/HeroImage/HeroImage";
 import { getLocale } from "@/i18n/get-locale";
 import styles from "../practice.module.css";
 
-// The strip of each day, by day number. A day without its own photo gets the mountains.
-// `position` is the part of the photo that stays in view (object-position).
-const MOUNTAINS = { src: "/images/challenge/misty-mountains.jpg", position: "50% 50%" };
-const DAY_PHOTOS: Record<number, typeof MOUNTAINS> = {
+// The strip of each page. `position` is the part of the photo that stays in view
+// (object-position).
+type Strip = { src: string; position: string };
+const CLOSING: Strip = { src: "/images/challenge/mountain-flowers.jpg", position: "50% 63%" };
+const DAY_PHOTOS: Record<number, Strip> = {
   1: { src: "/images/challenge/forest-rays.jpg", position: "50% 62%" },
   2: { src: "/images/challenge/golden-forest.jpg", position: "50% 46%" },
-  3: MOUNTAINS, // the clouds, like thoughts
+  3: { src: "/images/challenge/misty-mountains.jpg", position: "50% 50%" }, // the clouds, like thoughts
+  4: { src: "/images/challenge/dancer.jpg", position: "50% 50%" },
+  5: { src: "/images/challenge/ocean-wave.jpg", position: "50% 62%" },
 };
 
 /*
@@ -21,7 +24,7 @@ const DAY_PHOTOS: Record<number, typeof MOUNTAINS> = {
 export async function PageBanner({ welcome = false, day }: { welcome?: boolean; day?: number }) {
   if ((await getLocale()) !== "en") return null;
 
-  const strip = (day && DAY_PHOTOS[day]) || MOUNTAINS;
+  const strip = (day && DAY_PHOTOS[day]) || CLOSING;
 
   return (
     <div

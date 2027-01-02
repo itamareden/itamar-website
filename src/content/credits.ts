@@ -17,6 +17,9 @@ import type { Locale } from "@/i18n/config";
  * - public/images/challenge/forest-rays.jpg (day 1): Pascal Debrunner, vBtJYXG6yPA
  * - public/images/challenge/golden-forest.jpg (day 2): Ingmar, qGzd3axRSF4
  * - public/images/challenge/misty-mountains.jpg (day 3): Tadej Skofic, VWxiaKn-lVc
+ * - public/images/challenge/dancer.jpg (day 4, sky and ground widened): Fito Garcia, zMWzcXMVSPA
+ * - public/images/challenge/ocean-wave.jpg (day 5): Sean Oulashin, KMn4VEeEPR8
+ * - public/images/challenge/mountain-flowers.jpg (closing words): Simon, UqCnDyc_3vA
  */
 export const photoCredit = {
   handle: "@sawitchka",
