@@ -288,7 +288,7 @@ export const en: ChallengeContent = {
         "That's what we'll explore today. We'll set our expectations aside and let go of all effort.\nNothing needs to happen. Nothing needs to change. Everything can stay just as it is.",
         "Before we begin, you're welcome to watch the short video below, and then find a quiet place where you feel comfortable. We'll be sitting for today's meditation, and if you have headphones, they're a lovely addition.",
       ],
-      video: { title: "Letting things be", playbackId: STAND_IN_VIDEO },
+      video: { title: "Letting things be", playbackId: "nW1q5LIZLdlF02xG02DbwVHQq1mMEXRjWSzfuf00ajCrmE" },
       meditation: { title: "Letting go meditation", src: STAND_IN_AUDIO },
       forTheDay: [
         {
@@ -305,7 +305,7 @@ export const en: ChallengeContent = {
           ],
         },
         {
-          title: "Make friends with not knowing",
+          title: "It's okay not to know",
           text: [
             "Notice when you're searching for an answer, trying to solve something, or wondering how things will turn out. See if you can let go of the need to know, even for a few moments, and just be with what's here. You can also go a while without checking the time, and see how that feels.",
           ],
