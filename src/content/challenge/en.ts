@@ -211,6 +211,7 @@ export const en: ChallengeContent = {
   days: {
     "day-1-breath": {
       title: "Breath",
+      topic: "Breath",
       text: ["A few words about today's practice go here."],
       video: { title: "Day 1: Breath", playbackId: STAND_IN_VIDEO },
       meditation: { title: "Meditation: Breath", src: STAND_IN_AUDIO },
@@ -222,6 +223,7 @@ export const en: ChallengeContent = {
     },
     "day-2-body-sensations": {
       title: "Body sensations",
+      topic: "Body",
       text: ["A few words about today's practice go here."],
       video: { title: "Day 2: Body sensations", playbackId: STAND_IN_VIDEO },
       meditation: { title: "Meditation: Body sensations", src: STAND_IN_AUDIO },
@@ -229,6 +231,7 @@ export const en: ChallengeContent = {
     },
     "day-3-observing-thoughts": {
       title: "Observing thoughts",
+      topic: "Thoughts",
       text: ["A few words about today's practice go here."],
       video: { title: "Day 3: Observing thoughts", playbackId: STAND_IN_VIDEO },
       meditation: { title: "Meditation: Observing thoughts", src: STAND_IN_AUDIO },
@@ -236,6 +239,7 @@ export const en: ChallengeContent = {
     },
     "day-4-movement-meditation": {
       title: "Movement meditation",
+      topic: "Movement",
       text: ["A few words about today's practice go here."],
       video: { title: "Day 4: Movement meditation", playbackId: STAND_IN_VIDEO },
       meditation: { title: "Movement meditation", src: STAND_IN_AUDIO },
@@ -243,6 +247,7 @@ export const en: ChallengeContent = {
     },
     "day-5-letting-go": {
       title: "Letting go",
+      topic: "Letting go",
       text: ["A few words about today's practice go here."],
       video: { title: "Day 5: Letting go", playbackId: STAND_IN_VIDEO },
       meditation: { title: "Meditation: Letting go", src: STAND_IN_AUDIO },

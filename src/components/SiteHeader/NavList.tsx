@@ -20,7 +20,8 @@ export function NavList({ links }: { links: { href: string; label: string; note?
           <li key={href}>
             <Link href={href} className={styles.navLink} aria-current={current ? "page" : undefined}>
               {label}
-              {note && <span className={styles.navNote}>{note}</span>}
+              {/* Hidden on the page itself and the pages inside it: they're already there. */}
+              {note && !current && <span className={styles.navNote}>{note}</span>}
             </Link>
           </li>
         );

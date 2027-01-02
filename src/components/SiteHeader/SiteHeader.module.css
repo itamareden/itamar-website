@@ -10,10 +10,11 @@
  * version below only has to swap the variables.
  */
 
-/* The umber band: cream text on the dark umber, the page you're on and
+/* The black bar: cream text on a warm, shining black, the page you're on and
    "Contact" in the light accent. --header-line is the language
    switcher's divider. */
 .header {
+  --header-bar: linear-gradient(180deg, #2b211b 0%, #150f0b 48%, #0e0907 100%); /* shining black: a soft light along the top edge */
   --header-text: var(--color-on-band);
   --header-text-muted: color-mix(in srgb, var(--color-on-band) 80%, var(--color-band));
   --header-line: color-mix(in srgb, var(--color-on-band) 25%, transparent);
@@ -26,7 +27,7 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 10;
-  background: var(--color-band);
+  background: var(--header-bar);
 }
 
 /*
@@ -93,7 +94,7 @@ body:has([data-hero]) .header[data-scroll] {
   --header-gold: #f6c35c; /* the small "free" note by a link: warm gold, strong enough over photos */
 
   position: fixed;
-  background: var(--color-band);
+  background: var(--header-bar);
 }
 
 /* Over a hero photo the header has already scrolled off with the page, so

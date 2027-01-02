@@ -27,6 +27,105 @@
   margin-inline: auto;
 }
 
+/* The photo strip under the header (PageBanner). It moves
+   up over the space <main> keeps at its top, so it touches the header. */
+.banner {
+  position: relative;
+  overflow: hidden;
+  block-size: clamp(7.5rem, 15.6vw, 14.5rem);
+  margin-block-start: calc(-1 * var(--space-12));
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: var(--strip-position, 50% 50%); /* set per photo in PageBanner */
+}
+
+.bannerWelcome {
+  block-size: clamp(10rem, 32vw, 38rem);
+}
+
+.bannerWelcome .bannerImage {
+  object-position: 50% 25.5%; /* from the sun down to her hands */
+}
+
+/* The welcome photo with the title: on the photo where there is room for
+   both, below it on narrow screens. */
+.opening {
+  position: relative;
+}
+
+.openingText {
+  display: grid;
+  gap: var(--space-4);
+  padding-inline: var(--gutter);
+  margin-block-start: var(--space-12);
+}
+
+/* The greeting under the photo: as dark as a title. */
+.opening + .page .intro strong {
+  color: var(--color-text);
+}
+
+@media (width <= 60rem) {
+  .opening + .page {
+    margin-block-start: var(--space-4);
+  }
+}
+
+@media (width > 60rem) {
+  .opening + .page {
+    margin-block-start: calc(var(--space-12) + 1.125rem);
+  }
+
+  /* Hebrew starts on the right, where she sits: the photo and its shade are
+     mirrored, so the title has the calm side in both languages. */
+  .bannerWelcome:lang(he) {
+    transform: scaleX(-1);
+  }
+
+  /* A soft shade behind the letters. */
+  .bannerWelcome::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 60% 95% at 22% 62%,
+      rgb(14 9 7 / 0.72),
+      rgb(14 9 7 / 0.4) 50%,
+      transparent
+    );
+  }
+
+  /* In the calm area beside her, just above her hand. */
+  .openingText {
+    position: absolute;
+    inset-block-end: clamp(4rem, 7.6vw, 9.5rem);
+    inset-inline-start: 0;
+    padding-inline-start: 8vw;
+    margin: 0;
+  }
+
+  .opening .openingText .kicker {
+    color: #ffc98a; /* glowing sunrise gold, like the light around her */
+    font-size: calc(clamp(1.05rem, 1.45vw, 1.75rem) - 3px);
+  }
+
+  .opening .openingText .title {
+    color: #f4e8d9; /* warm cream */
+    font-size: calc(clamp(2.6rem, 4.5vw, 5.75rem) - 3px);
+    line-height: 1.15;
+  }
+
+  .opening .openingText .title:lang(he) {
+    font-size: clamp(2.6rem, 4.5vw, 5.75rem);
+  }
+
+  .openingText .title em {
+    display: block;
+  }
+}
+
 .top {
   display: grid;
   gap: var(--space-4);
@@ -37,7 +136,12 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: #a8522c; /* deeper clay, easier to read on the cream */
+}
+
+.kicker:lang(en) {
+  font-size: 0.95rem;
+  font-weight: 800;
 }
 
 .kicker:lang(he) {
@@ -51,9 +155,23 @@
   letter-spacing: -0.02em;
 }
 
-/* The whole title in one colour, as on the rest of the site. */
+/* Playfair sets tight at this size: a little air between the letters. */
+.title:lang(en) {
+  letter-spacing: 0.02em;
+}
+
+/* The whole title in one colour and one style: no italic part. */
 .title em {
   color: inherit;
+  font-style: normal;
+}
+
+/* The welcome greeting stays on one line where the column is wide enough (phones wrap it). */
+@media (width > 50rem) {
+  .titlePlain:lang(en) {
+    font-size: 3.2rem;
+    white-space: nowrap;
+  }
 }
 
 /* Body text under a heading: one paragraph (.text) or a day's intro of
@@ -237,9 +355,12 @@
 /* ---------- progress bar ---------- */
 
 .progress {
+  --color-accent: #dc8858; /* finished days, today's outline and number */
+  --color-border: #ccbaab; /* days still to come */
+
   display: grid;
   gap: var(--space-2);
-  margin-block: var(--space-2) var(--space-6);
+  margin-block: var(--space-2) var(--space-12);
 }
 
 .progressRow {
@@ -257,13 +378,14 @@
 /*
  * One bar in five segments, one per day. A completed day's segment fills
  * from its start (left in English, right in Hebrew); a skipped day stays
- * empty; the current page's day is outlined. Day numbers sit underneath.
+ * empty; the current page's day is outlined. Underneath: the topics of the days
+ * so far, and the numbers of the days to come.
  */
 .segments {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
-  padding-block-end: 1.2rem; /* room for the day numbers */
+  padding-block-end: 2rem; /* room for the topics and numbers */
 }
 
 .segment {
@@ -292,25 +414,31 @@
   box-shadow: 0 0 0 2px var(--color-background), 0 0 0 3.5px var(--color-accent);
 }
 
-.segmentNumber {
+.segmentLabel {
   position: absolute;
-  inset-block-start: calc(100% + 0.3rem);
+  inset-block-start: calc(100% + 0.4rem);
   inset-inline: 0;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: clamp(0.875rem, 2.4vw, 1.0625rem); /* 14px on phones, so a topic fits its segment */
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
 
-.segment[data-current="true"] .segmentNumber {
+.segment[data-current="true"] .segmentLabel {
   font-weight: var(--weight-bold);
-  color: var(--color-accent);
+  color: #a8522c; /* the label's deeper clay, readable at this size */
 }
 
 .progressDone {
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
   color: var(--color-accent);
+}
+
+/* No "0%" before the first completed day. */
+.progressPercent[data-zero="true"] {
+  display: none;
 }
 
 /* ---------- video ---------- */

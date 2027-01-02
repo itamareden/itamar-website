@@ -10,6 +10,7 @@ type DayProgressProps = {
   barLabel: string; // name of the bar for screen readers
   completeLabel: string; // shown once this day is done
   dayNames: string[]; // "Day 1" … "Day 5", read out by screen readers
+  topics: string[]; // "Breath", "Body"… up to this page's day only: later days stay a surprise
   doneLabel: string;
   notDoneLabel: string;
 };
@@ -27,6 +28,7 @@ export function DayProgress({
   barLabel,
   completeLabel,
   dayNames,
+  topics,
   doneLabel,
   notDoneLabel,
 }: DayProgressProps) {
@@ -39,7 +41,9 @@ export function DayProgress({
     <div className={styles.progress}>
       <div className={styles.progressRow}>
         <span>{label}</span>
-        <span className={styles.progressPercent}>{percent}%</span>
+        <span className={styles.progressPercent} data-zero={percent === 0}>
+          {percent}%
+        </span>
       </div>
       <div
         className={styles.segments}
@@ -59,7 +63,8 @@ export function DayProgress({
             data-done={completed.includes(d)}
             data-current={d === day}
           >
-            <span className={styles.segmentNumber}>{d}</span>
+            {/* The days so far by topic, the days to come by number. */}
+            <span className={styles.segmentLabel}>{topics[d - 1] ?? d}</span>
           </span>
         ))}
       </div>

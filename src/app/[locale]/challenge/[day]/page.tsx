@@ -9,6 +9,7 @@ import { DayProgress } from "../_components/DayProgress";
 import { Emphasis } from "@/components/Emphasis/Emphasis";
 import { Flourish } from "../_components/Flourish";
 import { NextNote } from "../_components/NextNote";
+import { PageBanner } from "../_components/PageBanner";
 import { RingList } from "../_components/RingList";
 import { VideoPlayer } from "../_components/VideoPlayer";
 import styles from "../practice.module.css";
@@ -50,60 +51,64 @@ export default async function DayPage(props: PageProps<"/[locale]/challenge/[day
   const isLast = entry.number === total;
 
   return (
-    <article className={styles.page}>
-      <header className={styles.top}>
-        <p className={styles.kicker}>{c.practice.kicker}</p>
-        <DayProgress
-          day={entry.number}
-          total={total}
-          label={c.practice.dayOfTotal(entry.number, total)}
-          barLabel={c.practice.progressLabel}
-          completeLabel={c.practice.dayComplete}
-          dayNames={challengeDays.map((d) => `${c.practice.day} ${d.number}`)}
-          doneLabel={c.practice.dayDone}
-          notDoneLabel={c.practice.dayNotDone}
-        />
-        <h1 className={styles.title}>{day.title}</h1>
-        <div className={styles.intro}>
-          {day.text.map((paragraph) => (
-            <p key={paragraph}>
-              <Emphasis text={paragraph} />
-            </p>
-          ))}
-        </div>
-        <Flourish />
-      </header>
+    <>
+      <PageBanner day={entry.number} />
+      <article className={styles.page}>
+        <header className={styles.top}>
+          <p className={styles.kicker}>{c.practice.kicker}</p>
+          <DayProgress
+            day={entry.number}
+            total={total}
+            label={c.practice.dayOfTotal(entry.number, total)}
+            barLabel={c.practice.progressLabel}
+            completeLabel={c.practice.dayComplete}
+            dayNames={challengeDays.map((d) => `${c.practice.day} ${d.number}`)}
+            topics={challengeDays.slice(0, entry.number).map((d) => c.days[d.slug].topic)}
+            doneLabel={c.practice.dayDone}
+            notDoneLabel={c.practice.dayNotDone}
+          />
+          <h1 className={styles.title}>{day.title}</h1>
+          <div className={styles.intro}>
+            {day.text.map((paragraph) => (
+              <p key={paragraph}>
+                <Emphasis text={paragraph} />
+              </p>
+            ))}
+          </div>
+          <Flourish />
+        </header>
 
-      <section className={styles.block}>
-        <h2 className={styles.blockTitle}>{c.practice.videoHeading}</h2>
-        <VideoPlayer {...day.video} labels={c.practice.player} />
-      </section>
+        <section className={styles.block}>
+          <h2 className={styles.blockTitle}>{c.practice.videoHeading}</h2>
+          <VideoPlayer {...day.video} labels={c.practice.player} />
+        </section>
 
-      <section className={styles.block}>
-        <h2 className={styles.blockTitle}>{c.practice.meditationHeading}</h2>
-        <AudioPlayer
-          src={day.meditation.src}
-          title={day.meditation.title}
-          artist={dict.site.name}
-          day={entry.number}
-          labels={c.practice.player}
-        />
-      </section>
+        <section className={styles.block}>
+          <h2 className={styles.blockTitle}>{c.practice.meditationHeading}</h2>
+          <AudioPlayer
+            src={day.meditation.src}
+            title={day.meditation.title}
+            artist={dict.site.name}
+            day={entry.number}
+            labels={c.practice.player}
+          />
+        </section>
 
-      <section className={`${styles.block} ${styles.listBlock}`}>
-        <h2 className={styles.blockTitle}>{c.practice.forTheDayHeading}</h2>
-        <RingList items={day.forTheDay} />
-      </section>
+        <section className={`${styles.block} ${styles.listBlock}`}>
+          <h2 className={styles.blockTitle}>{c.practice.forTheDayHeading}</h2>
+          <RingList items={day.forTheDay} />
+        </section>
 
-      {isLast ? (
-        <ClosingTeaser
-          href={`/${locale}/challenge/${closingSlug}`}
-          video={c.finale.video}
-          {...c.finale.teaser}
-        />
-      ) : (
-        <NextNote heading={c.practice.untilTomorrow} text={c.practice.nextNote} />
-      )}
-    </article>
+        {isLast ? (
+          <ClosingTeaser
+            href={`/${locale}/challenge/${closingSlug}`}
+            video={c.finale.video}
+            {...c.finale.teaser}
+          />
+        ) : (
+          <NextNote heading={c.practice.untilTomorrow} text={c.practice.nextNote} />
+        )}
+      </article>
+    </>
   );
 }

@@ -38,6 +38,7 @@ export type ListItem = string | { title: string; text: string[] };
 
 export type ChallengeDay = {
   title: string;
+  topic: string; // the title in a word or two, under the progress bar
   text: string[]; // one entry per paragraph
   video: Video;
   meditation: { title: string; src: string };
