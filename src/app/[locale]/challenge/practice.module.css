@@ -690,7 +690,7 @@
 }
 
 .teaserKicker {
-  font-size: var(--text-sm);
+  font-size: 1.125rem;
   font-weight: var(--weight-bold);
   color: var(--color-on-photo-accent);
 }

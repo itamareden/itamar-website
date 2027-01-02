@@ -1,5 +1,5 @@
 import type { ChallengeContent } from ".";
-import { STAND_IN_AUDIO, STAND_IN_VIDEO } from "./stand-in-media";
+import { STAND_IN_AUDIO } from "./stand-in-media";
 
 // Draft copy, to be refined.
 export const en: ChallengeContent = {
@@ -330,7 +330,7 @@ export const en: ChallengeContent = {
       "Little by little, step by step, and suddenly... **transformation!**",
       "Thank you so much for joining me on this journey. I'm so happy you were here. Keep discovering, keep exploring, keep playing, and most of all, enjoy every step of the way ❤️",
     ],
-    video: { title: "Keep it moving", playbackId: STAND_IN_VIDEO },
+    video: { title: "Keep it moving", playbackId: "eyYQwksRUl4PuyTkxbKdthapg8gOJYYxJTOSUJavUKk" },
     share: {
       heading: "So... how was it for you?",
       invite: "I'd love to hear about your experience. Your thoughts really matter to me.",
